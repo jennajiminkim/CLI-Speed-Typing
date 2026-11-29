@@ -606,7 +606,7 @@ header .themes {
   padding: 4px;
   border: 1px solid #e0e8f1;
   border-radius: 999px;
-  background: #ecf3fe;
+  background: #f8fbff;
   color: #66768c;
 }
 .themes .theme-slider {
@@ -615,7 +615,7 @@ header .themes {
   width: calc((100% - 8px) / 2);
   border-radius: inherit;
   background: #ecf3fe;
-  border: 1px solid var(--wire);
+  border: none;
   pointer-events: none;
   transition: transform 210ms ease-out;
 }
@@ -644,7 +644,6 @@ body.night header .themes {
 }
 body.night .themes .theme-slider {
   background: #343f62;
-  border-color: transparent;
   transform: translateX(100%);
 }
 @media (max-width: 620px) {
