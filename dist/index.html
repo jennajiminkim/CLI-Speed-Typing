@@ -1,5 +1,21 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CLI Speed Typing · Playtest</title><link rel="stylesheet" href="style.css"><body>
-<header><button class="brand" id="home" aria-label="홈"><svg viewBox="0 0 48 48"><path d="M24 8v15L8 35m16-12 16 12"/><rect x="19" y="3" width="10" height="10" fill="#00b4fe"/><rect x="3" y="33" width="10" height="10" fill="#00ed83"/><rect x="35" y="33" width="10" height="10" fill="#986cff"/></svg><span class="pixel">CLI SPEED TYPING</span></button><nav><button id="practice">Practice</button><button id="records">Leaderboard</button><button id="archive">Archive</button></nav><span id="screenLabel">NETWORK LOBBY</span><div class="themes"><button id="light" aria-pressed="true">Light</button><button id="night" aria-pressed="false">Night</button></div><button id="openSettings" class="settingsButton" type="button" aria-label="환경설정" aria-haspopup="dialog" aria-controls="settingsDialog" title="환경설정">
+<header><button class="brand" id="home" aria-label="홈"><svg viewBox="0 0 48 48"><path d="M24 8v15L8 35m16-12 16 12"/><rect x="19" y="3" width="10" height="10" fill="#00b4fe"/><rect x="3" y="33" width="10" height="10" fill="#00ed83"/><rect x="35" y="33" width="10" height="10" fill="#986cff"/></svg><span class="pixel">CLI SPEED TYPING</span></button><nav><button id="practice">Practice</button><button id="records">Leaderboard</button><button id="archive">Archive</button></nav><span id="screenLabel">NETWORK LOBBY</span><div class="themes" role="group" aria-label="화면 테마">
+  <span class="theme-slider" aria-hidden="true"></span>
+  <button id="light" type="button" aria-pressed="true">
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#142044" d="M7 0h2v3H7zM7 13h2v3H7zM0 7h3v2H0zM13 7h3v2h-3zM2 2h2v2H2zM12 2h2v2h-2zM2 12h2v2H2zM12 12h2v2h-2zM5 4h6v1h1v6h-1v1H5v-1H4V5h1z"/>
+      <path fill="#ffdf59" d="M6 5h4v1h1v4h-1v1H6v-1H5V6h1z"/>
+      <path fill="#fff4b0" d="M6 6h3v1H6zM6 7h1v1H6z"/>
+    </svg><span>Light</span>
+  </button>
+  <button id="night" type="button" aria-pressed="false">
+    <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#142044" d="M6 2h4v2H8v5h2v2h2v2h-2v2H4v-1H2v-2H1V7h1V5h2V3h2zM12 0h2v2h2v2h-2v2h-2V4h-2V2h2zM14 8h1v1h1v1h-1v1h-1v-1h-1V9h1z"/>
+      <path fill="#cbb8ff" d="M6 4h1v5h1v2h2v2H9v1H4v-1H3v-2H2V7h1V5h3zM12 2h2v2h-2z"/>
+      <path fill="#f6edff" d="M4 5h2v1H4z"/>
+    </svg><span>Night</span>
+  </button>
+</div><button id="openSettings" class="settingsButton" type="button" aria-label="환경설정" aria-haspopup="dialog" aria-controls="settingsDialog" title="환경설정">
 <svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m9 3-.6 2.3-2 .9L4.2 6 2.8 8.5l1.6 1.8v2.4l-1.6 1.8L4.2 17l2.2-.2 2 .9L9 20h3l.6-2.3 2-.9 2.2.2 1.4-2.5-1.6-1.8v-2.4l1.6-1.8L16.8 6l-2.2.2-2-.9L12 3Z" transform="translate(1.5 .5)"/><circle cx="12" cy="12" r="3"/></svg>
 </button></header>
 <div class="notice">LOCAL PLAYTEST <span>고정 10문항 · 초대 인증 회원의 일반 Speedrun 기록은 서버 검증 · 실제 리더 고스트 미연결</span></div>
