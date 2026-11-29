@@ -199,7 +199,7 @@ function init(){
  function loadBest(){bestKey=todayBestKey();best=readBest(bestKey);$('best').textContent=best?formatTime(best):'—'}
  const formatTime=value=>{const centis=Math.floor(Math.max(0,value)*100),minutes=Math.floor(centis/6000),seconds=Math.floor(centis/100)%60,cs=centis%100;return `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}.${String(cs).padStart(2,'0')}`};
  loadBest();
- function focus(){if(e.status==='running'&&!$('exitDialog').open)$('typing').focus({preventScroll:true})}
+ function focus(){if(e.status==='running'&&!$('exitDialog').open&&!$('settingsDialog').open)$('typing').focus({preventScroll:true})}
  function theme(n){document.body.classList.toggle('night',n);$('light').setAttribute('aria-pressed',!n);$('night').setAttribute('aria-pressed',n);$('themeName').textContent=n?'NIGHT':'LIGHT';try{localStorage.setItem('cli-theme',n?'night':'light')}catch{}}
  try{theme(localStorage.getItem('cli-theme')==='night')}catch{}
  $('light').onclick=()=>theme(false);$('night').onclick=()=>theme(true);
