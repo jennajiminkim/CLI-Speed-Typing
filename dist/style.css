@@ -517,6 +517,7 @@ body[data-view="result"] {
   background: transparent;
   cursor: pointer;
 }
+.settingsButton > svg { width: 20px; height: 20px; }
 .settingsButton:hover { background: var(--face); border-color: var(--line); }
 .settingsButton:focus-visible, #settingsDialog :focus-visible {
   outline: 2px solid var(--wire);
@@ -601,8 +602,8 @@ header .themes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   flex: 0 0 auto;
-  width: 128px;
-  height: 46px;
+  width: 112px;
+  height: 40px;
   padding: 4px;
   border: 1px solid #e0e8f1;
   border-radius: 999px;
@@ -636,7 +637,7 @@ header .themes button:is(#light, #night):focus-visible {
   outline: 2px solid var(--wire);
   outline-offset: -3px;
 }
-.themes button svg { width: 20px; height: 20px; }
+.themes button svg { width: 18px; height: 18px; }
 body.night header .themes {
   border-color: #293650;
   background: #131c2e;
@@ -647,8 +648,8 @@ body.night .themes .theme-slider {
   transform: translateX(100%);
 }
 @media (max-width: 620px) {
-  header .themes { width: 102px; height: 40px; }
-  .themes button svg { width: 18px; height: 18px; }
+  header .themes { width: 92px; height: 36px; }
+  .themes button svg { width: 16px; height: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .themes .theme-slider { transition: none; }
