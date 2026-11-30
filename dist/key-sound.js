@@ -22,6 +22,18 @@
   const soundOptions = new Set([...Object.keys(materials), 'typewriter']);
   const samples = new Map();
   const typewriterBuffers = new Map();
+  const typewriterVoiceEnds = [];
+  const typewriterKeys = {
+    letter: [
+      {length: 53, rebound: 20, tone: 490, peak: 0.25},
+      {length: 49, rebound: 17, tone: 540, peak: 0.26},
+      {length: 55, rebound: 22, tone: 460, peak: 0.24},
+      {length: 51, rebound: 19, tone: 510, peak: 0.25}
+    ],
+    delete: [{length: 37, rebound: 13, tone: 370, peak: 0.23}],
+    enter: [{length: 64, rebound: 24, tone: 320, peak: 0.29}]
+  };
+  let nextTypewriterLetter = 0;
   let nextLetter = 0;
   let context;
   let gain;
@@ -62,54 +74,80 @@
     return buffer;
   }
 
-  // Original, synthesized short mechanical strikes. Existing recorded tones remain unchanged.
   function typewriterBuffer(kind, variant) {
     const id = kind + ':' + variant;
     if (typewriterBuffers.has(id)) return typewriterBuffers.get(id);
+    const key = typewriterKeys[kind][variant];
     const rate = context.sampleRate;
-    const duration = kind === 'enter' ? 0.18 : kind === 'delete' ? 0.10 : 0.078;
-    const buffer = context.createBuffer(1, Math.ceil(duration * rate), rate);
+    const buffer = context.createBuffer(1, Math.ceil(key.length * rate / 1000), rate);
     const wave = buffer.getChannelData(0);
+    const filterStep = hz => 1 - Math.exp(-2 * Math.PI * hz / rate);
+    const upperStep = filterStep(kind === 'letter' ? 3250 : 2350);
+    const lowerStep = filterStep(340);
     let seed = 421 + variant * 193 + (kind === 'enter' ? 1259 : kind === 'delete' ? 631 : 0);
-    const random = () => {
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      return seed / 4294967296;
-    };
-    let previous = 0;
-    const reboundAt = kind === 'enter' ? 0.032 : kind === 'delete' ? 0.019 : 0.011 + variant * 0.002;
+    let upperNoise = 0;
+    let lowerNoise = 0;
+    let peak = 0;
+    const bodyPhase = 2 * Math.PI * key.tone / 1000;
     for (let i = 0; i < wave.length; i++) {
-      const t = i / rate;
-      const white = random() * 2 - 1;
-      const snap = white - previous * 0.72;
-      previous = white;
-      const strike = Math.exp(-t * 120) * (0.55 * snap + 0.26 * Math.sin(2 * Math.PI * (740 + variant * 80) * t));
-      const age = t - reboundAt;
-      const rebound = age < 0 ? 0 : Math.exp(-age * 100) * (0.37 * snap + 0.17 * Math.sin(2 * Math.PI * 360 * age));
-      const body = 0.13 * Math.sin(2 * Math.PI * 180 * t) * Math.exp(-t * 62);
-      const bellAge = t - 0.052;
-      const carriageBell = kind === 'enter' && bellAge > 0
-        ? 0.10 * Math.sin(2 * Math.PI * 1070 * bellAge) * Math.exp(-bellAge * 32)
-        : 0;
-      const tail = Math.min(1, (duration - t) * 700);
-      wave[i] = Math.max(-0.95, Math.min(0.95, (strike + rebound + body + carriageBell) * 0.48 * tail));
+      const ms = 1000 * i / rate;
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const white = seed / 2147483648 - 1;
+      upperNoise += (white - upperNoise) * upperStep;
+      lowerNoise += (white - lowerNoise) * lowerStep;
+      const contact = upperNoise - lowerNoise;
+
+      // The switch and bottom-out are close together. The return is quieter and softer.
+      const switchClick = 0.38 * contact * Math.exp(-ms / 1.4);
+      const bottomAge = Math.max(0, ms - 2.2);
+      const bottom = Math.min(1, bottomAge / 0.65) * Math.exp(-bottomAge / 4.2);
+      const body = Math.sin(bodyPhase * bottomAge) + 0.33 * Math.sin(bodyPhase * 1.72 * bottomAge);
+      const down = bottom * (0.78 * contact + (kind === 'enter' ? 0.56 : 0.37) * body);
+      const returnAge = Math.max(0, ms - key.rebound);
+      const lift = Math.min(1, returnAge / 0.8) * Math.exp(-returnAge / 2.8);
+      const up = lift * (0.43 * contact + 0.10 * Math.sin(bodyPhase * 0.82 * returnAge));
+      const fade = Math.max(0, Math.min(1, ms / 0.28, (key.length - ms) / 4));
+      wave[i] = (switchClick + down + up) * fade;
+      peak = Math.max(peak, Math.abs(wave[i]));
     }
+
+    const scale = key.peak / peak;
+    for (let i = 0; i < wave.length; i++) wave[i] *= scale;
     typewriterBuffers.set(id, buffer);
     return buffer;
   }
 
+  function playTypewriter(key) {
+    const now = context.currentTime;
+    while (typewriterVoiceEnds.length && typewriterVoiceEnds[0] <= now) {
+      typewriterVoiceEnds.shift();
+    }
+    // Three overlapping hits at the loudest preset peak still leave mix headroom.
+    if (typewriterVoiceEnds.length >= 3) return;
+
+    const kind = key === 'preview' ? 'letter' : key;
+    const variant = kind === 'letter' && key !== 'preview'
+      ? nextTypewriterLetter++ % typewriterKeys.letter.length
+      : 0;
+    const sound = context.createBufferSource();
+    sound.buffer = typewriterBuffer(kind, variant);
+    sound.connect(gain);
+    sound.start(now);
+    typewriterVoiceEnds.push(now + sound.buffer.duration);
+    typewriterVoiceEnds.sort((first, second) => first - second);
+  }
+
   function play(material, key) {
     if (!key || setting.value !== material || gain.gain.value === 0 || context.state !== 'running') return;
-    const sound = context.createBufferSource();
     if (material === 'typewriter') {
-      const kind = key === 'preview' ? 'letter' : key;
-      if (!['letter', 'delete', 'enter'].includes(kind)) return;
-      sound.buffer = typewriterBuffer(kind, kind === 'letter' ? nextLetter++ % 3 : 0);
-    } else {
-      const group = materials[material][key === 'preview' ? 'letter' : key];
-      const encoded = group[key === 'letter' ? nextLetter++ % group.length : 0];
-      if (!samples.has(encoded)) samples.set(encoded, decodeSample(encoded));
-      sound.buffer = samples.get(encoded);
+      playTypewriter(key);
+      return;
     }
+    const sound = context.createBufferSource();
+    const group = materials[material][key === 'preview' ? 'letter' : key];
+    const encoded = group[key === 'letter' ? nextLetter++ % group.length : 0];
+    if (!samples.has(encoded)) samples.set(encoded, decodeSample(encoded));
+    sound.buffer = samples.get(encoded);
     sound.connect(gain);
     sound.start();
   }
