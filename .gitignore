@@ -1,0 +1,8 @@
+# Local credentials and database exports must never be committed.
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+.DS_Store
+*.log
