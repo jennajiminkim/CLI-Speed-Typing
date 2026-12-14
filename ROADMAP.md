@@ -16,13 +16,13 @@ This is a direction of work, with no promised dates. Proposed work is not a ship
 
 ## Public-source preparation / 공개 준비
 
-- CC0 replacement samples prepared for Preview review. Resolve historical copies of the superseded recordings separately. Preserve the maintainer’s restricted-use SVG policy.
+- Original synthesized replacement prepared for Preview review after CC0 candidates sounded too similar. Resolve historical copies of the superseded recordings separately. Preserve the maintainer’s restricted-use SVG policy.
 - Verify exact CDN font-distribution provenance and preserve relevant notices.
 - Make independent backend setup reproducible, including project URL configuration and unique migration versions.
 - Document deployment/CI triggers and consider future documentation-only build skipping.
 - Extend automated coverage to audio behavior and the complete existing regression suite in CI.
 
-CC0 교체본 청취 승인과 과거 음원 이력 처리와 SVG 이용 제한 고지, CDN 배포본 출처, 독립 백엔드 설치와 마이그레이션, CI 범위가 우선 보완 대상입니다.
+독립 합성 교체본 청취 승인과 과거 음원 이력 처리와 SVG 이용 제한 고지, CDN 배포본 출처, 독립 백엔드 설치와 마이그레이션, CI 범위가 우선 보완 대상입니다.
 
 ## Maintenance / 유지관리
 

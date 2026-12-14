@@ -15,7 +15,7 @@ A retro browser typing game inspired by network and Linux CLI learning, created 
 - Invitation registration, Supabase Auth login, active membership authorization and a friends-only daily leaderboard.
 - Official sessions and sequential command validation through Vercel API functions. Supabase calculates official elapsed time from server timestamps and retains only a faster daily best per member.
 - Official results and local personal bests are distinct. Network latency affects official time. Timing checks do not establish that a human typed the run.
-- Light/Night topology artwork, saved theme preference, keyboard-sound settings and volume. Ceramic/aluminium tonal presets derived from CC0 keyboard recordings, synthesized retro keyboard sound and Off are available.
+- Light/Night topology artwork, saved theme preference, keyboard-sound settings and volume. Original procedural ceramic/aluminium tonal presets, synthesized retro keyboard sound and Off are available.
 
 고정된 가상 문구 10개를 정확히 입력해 완주 시간을 겨룹니다. 연습 모드, 기기별 개인 최고 기록, 초대 회원 인증, 서버 검증 일일 친구 랭킹이 구현되어 있습니다. 공식 기록에는 네트워크 지연이 포함되며 자동 입력을 완전히 방지하지는 않습니다.
 
@@ -81,14 +81,16 @@ Server environment variables are `CLI_SUPABASE_URL`, `CLI_SUPABASE_PUBLISHABLE_K
 
 Original project source code and documentation are MIT-licensed, subject to the explicit scope in [LICENSE_SCOPE.md](LICENSE_SCOPE.md). The bundled original pixel font retains [its existing MIT notice](dist/FONT-LICENSE.txt).
 
-**Device SVGs are excluded from MIT and reserved against modification, redistribution and commercial use. Current ceramic/aluminium presets use CC0 keyboard samples. Earlier commits retain superseded recordings with unverified permission.** See [ASSET_POLICY.md](ASSET_POLICY.md). Third-party fonts and libraries retain their own terms. The repository is not represented as an unrestricted MIT asset pack. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistributing assets.
+**Device SVGs are excluded from MIT and reserved against modification, redistribution and commercial use. Current ceramic/aluminium presets are original procedural synthesis. Earlier commits retain superseded recordings with unverified permission.** See [ASSET_POLICY.md](ASSET_POLICY.md). Third-party fonts and libraries retain their own terms. The repository is not represented as an unrestricted MIT asset pack. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistributing assets.
 
-자체 코드·문서는 MIT를 적용합니다. 장비 SVG의 수정·재배포·상업적 이용은 허가하지 않습니다. 현재 두 녹음 프리셋에는 CC0를 적용합니다. 과거 커밋의 이전 녹음 권한은 미확인 상태로 남아 있습니다. 외부 글꼴·라이브러리의 원래 조건을 보존합니다.
+자체 코드·문서는 MIT를 적용합니다. 장비 SVG의 수정·재배포·상업적 이용은 허가하지 않습니다. 현재 두 프리셋은 외부 녹음 없이 코드로 합성했으며 프로젝트 MIT 범위에 포함합니다. 과거 커밋의 이전 녹음 권한은 미확인 상태로 남아 있습니다. 외부 글꼴·라이브러리의 원래 조건을 보존합니다.
 
-Sample provenance and reproducible processing / 음원 출처·재현 방법 — [CC0 sample replacement](docs/licensed-audio-review.md).
+Sample provenance and reproducible processing / 음원 출처·재현 방법 — [Original synthesis](docs/original-synth-audio.md).
 
 Audio-profile regression / 음색 구분 회귀 검사
 
     node qa-key-sound-profiles.cjs
 
-Four additional PCM/manifest checks cover separate source hits, waveform/envelope separation, clip integrity and key-role distinctions. These supplement the 36 existing checks. Listening acceptance is separate.
+Four additional PCM/manifest checks cover original synthesis provenance, waveform/envelope separation, clip integrity and key-role distinctions. These supplement the 36 existing checks. Listening acceptance is separate.
+
+Current synthesis source and review / 현재 합성음 출처·검증 — [Original synthesis](docs/original-synth-audio.md).

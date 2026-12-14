@@ -102,3 +102,10 @@ The user authorized replacement of the two unverified sample groups. The current
 사용자가 음원 교체를 승인하여 현재 후보 샘플을 CC0 출처로 교체했습니다. 기존 음원에 관한 이전 검토 결과는 역사적 기록으로 보존합니다. Preview 청취 승인과 별도 병합 승인이 남아 있습니다.
 
 Earlier commits and the existing Production remain on the old bank until separately approved changes. Historical copies of the old recordings remain unresolved. SVG restrictions and external font provenance limitations continue to apply. Readiness remains PARTIAL.
+
+
+## Original synthesis candidate / 독립 합성 후보 — 2026-12-14
+
+After the owner reported insufficient audible distinction in the CC0 candidates, the current candidate replaces both banks with original procedural synthesis. The current generator reads no external recording. Its source and PCM hashes are recorded in docs/original-synth-audio.md and docs/audio-sources.json. The current code/generated PCM MIT scope and separately reserved SVG rights remain explicit.
+
+사용자 피드백 후 현재 후보를 외부 녹음 없는 독립 합성으로 변경했습니다. 과거 녹음의 권리·이력 문제는 별도로 남아 있으며, 이번 후보는 Preview 청취·병합·운영 승인을 기다립니다.

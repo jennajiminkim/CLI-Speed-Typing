@@ -1,4 +1,7 @@
-# CC0 sample replacement / CC0 음원 교체 검토
+# Historical CC0 candidate / 과거 CC0 음원 후보 검토
+
+This document preserves the superseded CC0 candidate review. The current candidate is described in original-synth-audio.md.
+이 문서는 과거 CC0 후보의 검토 기록이며 현재 후보는 original-synth-audio.md에 설명합니다.
 
 ## Source and permission / 출처·허가
 

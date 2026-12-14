@@ -31,12 +31,12 @@ function brightness(hits) {
   return differenceEnergy / energy;
 }
 
-test('profiles use distinct recorded source hits', () => {
-  const ceramic = new Set(manifest.clips.filter(c => c.profile === 'ceramic').map(c => c.source_file));
-  const aluminum = manifest.clips.filter(c => c.profile === 'aluminum').map(c => c.source_file);
-  assert.equal(ceramic.size, 6);
-  assert.equal(aluminum.length, 6);
-  assert.ok(aluminum.every(name => !ceramic.has(name)));
+test('all twelve clips are declared as original procedural synthesis', () => {
+  assert.equal(manifest.external_recordings, false);
+  assert.equal(manifest.revision, 'original-synth-v1');
+  assert.equal(manifest.clips.length, 12);
+  assert.equal(new Set(manifest.clips.map(c => c.pcm_sha256)).size, 12);
+  assert.ok(manifest.clips.every(c => !Object.hasOwn(c, 'source_file')));
 });
 
 test('bright profile has a shorter envelope and substantially sharper waveform', () => {
