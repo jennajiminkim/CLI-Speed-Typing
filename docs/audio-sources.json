@@ -2,7 +2,7 @@
   "revision": "original-synth-v1",
   "source": "Original deterministic synthesis in scripts/build-synth-key-sounds.cjs",
   "external_recordings": false,
-  "license": "MIT within LICENSE_SCOPE.md",
+  "license": "Reserved for current distribution under ASSET_LICENSE.txt; prior valid grants preserved",
   "sample_rate": 22050,
   "format": "Mono signed little-endian 16-bit PCM, embedded as base64",
   "clips": [

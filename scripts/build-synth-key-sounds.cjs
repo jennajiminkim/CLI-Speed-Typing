@@ -70,7 +70,7 @@ fs.writeFileSync(path.join(root, 'dist/key-sound-samples.js'),
   + 'window.CLI_KEY_SOUND_REVISION = ' + JSON.stringify(revision) + ';\n');
 fs.writeFileSync(path.join(root, 'docs/audio-sources.json'), JSON.stringify({
   revision, source: 'Original deterministic synthesis in scripts/build-synth-key-sounds.cjs',
-  external_recordings: false, license: 'MIT within LICENSE_SCOPE.md',
+  external_recordings: false, license: 'Reserved for current distribution under ASSET_LICENSE.txt; prior valid grants preserved',
   sample_rate: rate, format: 'Mono signed little-endian 16-bit PCM, embedded as base64',
   clips
 }, null, 2) + '\n');

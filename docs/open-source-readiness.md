@@ -109,3 +109,22 @@ Earlier commits and the existing Production remain on the old bank until separat
 After the owner reported insufficient audible distinction in the CC0 candidates, the current candidate replaces both banks with original procedural synthesis. The current generator reads no external recording. Its source and PCM hashes are recorded in docs/original-synth-audio.md and docs/audio-sources.json. The current code/generated PCM MIT scope and separately reserved SVG rights remain explicit.
 
 사용자 피드백 후 현재 후보를 외부 녹음 없는 독립 합성으로 변경했습니다. 과거 녹음의 권리·이력 문제는 별도로 남아 있으며, 이번 후보는 Preview 청취·병합·운영 승인을 기다립니다.
+
+
+## Owner-directed main release / 소유자 지시 기본 브랜치 반영 — 2026-12-14
+
+The owner selected AI-assisted original synthesized keyboard sounds and the existing AI-assisted/manually edited device SVGs, with no new permission for modification, redistribution or commercial use. ASSET_LICENSE.txt and per-directory notices define the current exclusions, including listed audio-source files so the root MIT scope is explicit.
+
+소유자가 독립 합성 타건음과 SVG의 이용 제한 정책을 기본 브랜치에 반영하도록 지시했습니다. 일반 코드·문서는 MIT를 유지하고 현재 음원·명시한 음원 소스·SVG는 별도 제한을 적용합니다.
+
+Earlier synthesis candidates were publicly offered under MIT and CC0 source packs retain CC0. Existing valid rights in those prior copies remain effective. Unverified recordings remain historical findings. This update does not rewrite history or relabel recordings as AI-generated content.
+
+The repository is a mixed-license/source-available distribution with MIT-covered portions and reserved assets/audio sources. It must not be described as an unrestricted MIT game package. Support-program eligibility has not been determined.
+
+### Release verification / 반영 전 검증
+
+On 2026-12-14, Node.js v24.24.0 executed test.cjs (8), qa-speedrun.cjs (5), test-auth.cjs (9), qa-phase3.cjs (8), qa-official-retry.cjs (6), and qa-key-sound-profiles.cjs (4). All 40 checks passed. These include static/mocked checks and deterministic asynchronous/PCM checks, with the same limitations stated by each suite. No new live ranking record or account mutation was used.
+
+The policy update leaves all twelve SVG bytes, generated PCM, gameplay/audio playback code and direct-comparison page bytes identical to the accepted original-synthesis candidate 705a603. The generator change updates only the manifest license wording. Rebuilding reproduces the same waveform and comparison page.
+
+합성 후보 대비 SVG·음원 파형·재생 코드·게임 화면은 동일하며, 문서·이용 제한 고지와 생성기의 라이선스 메타데이터만 변경했습니다. 과거 녹음 이력은 보존합니다.

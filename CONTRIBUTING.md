@@ -17,7 +17,7 @@ English and Korean issues and pull requests are welcome. This is a maintainer-le
 
 Use local or isolated test environments. Never use the maintained accounts, invitation codes or official records for destructive testing. Never commit secrets, personal screenshots, private course materials or production data exports. Read SECURITY.md for private reporting.
 
-Code/documentation contributions are submitted under the project MIT terms. Supply provenance and applicable license text for every new asset. Do not assume recordings, generated images, fonts or copied snippets are automatically MIT-compatible. Existing excluded assets remain excluded.
+Contributions to MIT-covered code/documentation are submitted under project MIT terms. Reserved audio/artwork contributions require separate maintainer agreement under ASSET_LICENSE.txt. Supply provenance and applicable license text for every new asset. Do not assume recordings, generated images, fonts or copied snippets are automatically MIT-compatible. Existing excluded assets remain excluded.
 
 운영 계정·기록에 영향을 주는 테스트를 피하고, 새 음원·그림·글꼴의 출처와 허가를 확인해주세요. 기존 라이선스 제외 자산의 권리는 이 문서로 바뀌지 않습니다.
 

@@ -1,0 +1,8 @@
+Device SVG artwork is reserved under the repository's ASSET_LICENSE.txt.
+All twelve Light/Night SVGs in this directory are excluded from the root MIT
+grant. No modification, redistribution or commercial use is granted without
+separate permission, subject to applicable law, existing valid permissions and
+GitHub platform rights. Ordinary personal play on the maintainer's site is allowed.
+
+AI 협업 시안과 직접 수정한 도형으로 제작한 장비 SVG 12개에 대한 별도 이용
+제한입니다. 수정·재배포·상업적 이용에는 별도 허가가 필요합니다.

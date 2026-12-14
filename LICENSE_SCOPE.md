@@ -1,30 +1,33 @@
 # License scope / 라이선스 적용 범위
 
-The root LICENSE grants MIT permission for original project source code and documentation, including HTML/CSS/JavaScript, SQL definitions, tests and synthesized retro-keyboard implementation, only for rights held by project authors. The following assets and third-party materials are excluded.
+The root LICENSE retains the standard MIT text for original project code and documentation except the explicitly reserved assets/audio-source files below, and only to the extent of project-held rights.
 
-루트 MIT는 자체 코드·문서에 적용하며, 아래 음원·SVG와 제3자 자료는 제외합니다.
+루트 MIT는 아래 제외 항목을 명시한 자체 코드·문서에 적용합니다.
 
-## Reserved SVGs / SVG 이용 제한
+## Reserved assets and audio source / 자산·음원 소스 제외
 
-The maintainer confirmed on 2026-12-14 that the twelve device SVGs were created from AI-assisted conversation designs and manually edited shapes. The maintainer reserves applicable rights and grants no permission to modify, redistribute or commercially use the artwork. See ASSET_POLICY.md.
+ASSET_LICENSE.txt governs all twelve device SVGs, current keyboard sound presets, generated PCM, and the audio-source files listed there. Modification, redistribution and commercial use require separate maintainer permission. The current distribution's reserved paths are:
 
-장비 SVG 12개는 이 대화의 AI 생성 시안과 직접 수정한 도형을 기반으로 제작했다고 소유자가 확인했습니다. 적용 가능한 권리를 유보하며, 수정·재배포·상업적 이용에는 별도 허가가 필요합니다.
+- dist/assets/*.svg
+- dist/key-sound-samples.js
+- dist/key-sound.js
+- scripts/build-synth-key-sounds.cjs
+- Audio embedded in dist/sound-check.html
 
-## Original synthesized PCM / 독립 합성 PCM
+음원 생성 소스를 통해 동일 자산이 재생성되는 범위까지 분명히 하기 위해 위 음원 관련 소스 파일도 현재 MIT 허가에서 제외합니다. 일반 게임 로직·CSS·서버 코드와 음원 소스의 범위를 구분합니다.
 
-The current ceramic/aluminium bank is generated entirely by scripts/build-synth-key-sounds.cjs using deterministic noise and damped oscillations. No external audio recording is read by that generator. The generator and its output are included in the project MIT grant to the extent of rights held by the authors.
+## Provenance / 제작 경위
 
-현재 도자기·알루미늄은 독립적으로 작성한 절차적 합성 코드로 생성합니다. 외부 녹음을 사용하지 않으며, 소유한 권리 범위에서 코드와 생성 PCM을 프로젝트 MIT에 포함합니다.
+The SVGs derive from AI-assisted conversation designs and manually edited shapes. The current ceramic/aluminium bank is original procedural synthesis generated without reading external audio. The retro preset is synthesized in dist/key-sound.js. The earlier user-supplied recordings and CC0 candidates retain their actual historical provenance.
 
-Historical commits retain the superseded third-party recordings and CC0 candidates. Their respective terms and earlier unverified permissions are preserved as historical findings. The new synthesis does not clear or erase earlier recordings.
+SVG는 AI 대화 시안과 직접 수정한 도형, 현재 타건음은 AI 협업 절차적 합성으로 제작했습니다. 이전 녹음 자료의 출처를 변경하지 않습니다.
 
-과거 커밋의 타인 녹음·CC0 후보는 각자의 허가 조건과 검토 상태를 유지합니다. 새 합성음의 허가는 과거 음원에 소급 적용되지 않습니다.
+## Historical grants and separate terms / 기존 허가·별도 조건
 
-## Separate terms / 별도 조건
+Earlier public copies carried MIT grants for synthesis code/PCM, and the CC0 source pack retained CC0. This current notice does not revoke any valid prior permissions. Superseded recordings with unverified permission remain a historical issue. No history rewrite is performed.
 
-- dist/pixel.ttf retains the original MIT notice in dist/FONT-LICENSE.txt.
-- DOSGothic, DungGeunMo and Supabase JS retain upstream terms.
-- Historical references, names and trademarks retain their respective rights.
-- These statements do not guarantee exclusive copyright in AI-generated elements or override statutory exceptions, existing valid permissions or GitHub platform rights.
+과거 공개본에 이미 유효하게 부여된 MIT·CC0 등의 허가는 존중하며 이번 정책으로 소급 취소하지 않습니다. 과거 타인 녹음의 권한 문제는 별도 검토 사항입니다.
 
-See ASSET_POLICY.md, THIRD_PARTY_NOTICES.md and docs/open-source-readiness.md.
+The original pixel font retains dist/FONT-LICENSE.txt. DOSGothic, DungGeunMo and Supabase JS retain their upstream terms. Statutory exceptions and GitHub public repository view/fork rights remain applicable. No exclusive copyright in every AI-generated element is guaranteed.
+
+See ASSET_POLICY.md and THIRD_PARTY_NOTICES.md.

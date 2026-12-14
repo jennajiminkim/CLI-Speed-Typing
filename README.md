@@ -81,9 +81,9 @@ Server environment variables are `CLI_SUPABASE_URL`, `CLI_SUPABASE_PUBLISHABLE_K
 
 Original project source code and documentation are MIT-licensed, subject to the explicit scope in [LICENSE_SCOPE.md](LICENSE_SCOPE.md). The bundled original pixel font retains [its existing MIT notice](dist/FONT-LICENSE.txt).
 
-**Device SVGs are excluded from MIT and reserved against modification, redistribution and commercial use. Current ceramic/aluminium presets are original procedural synthesis. Earlier commits retain superseded recordings with unverified permission.** See [ASSET_POLICY.md](ASSET_POLICY.md). Third-party fonts and libraries retain their own terms. The repository is not represented as an unrestricted MIT asset pack. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistributing assets.
+**Current keyboard sounds, their listed audio source files and all device SVGs are separately reserved against modification, redistribution and commercial use.** See [ASSET_LICENSE.txt](ASSET_LICENSE.txt). Current sounds are AI-assisted original procedural synthesis. Earlier public grants and historical recording provenance are preserved. See [ASSET_POLICY.md](ASSET_POLICY.md). Third-party fonts and libraries retain their own terms. The repository is not represented as an unrestricted MIT asset pack. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistributing assets.
 
-자체 코드·문서는 MIT를 적용합니다. 장비 SVG의 수정·재배포·상업적 이용은 허가하지 않습니다. 현재 두 프리셋은 외부 녹음 없이 코드로 합성했으며 프로젝트 MIT 범위에 포함합니다. 과거 커밋의 이전 녹음 권한은 미확인 상태로 남아 있습니다. 외부 글꼴·라이브러리의 원래 조건을 보존합니다.
+자체 코드·문서는 MIT를 적용합니다. 현재 합성 타건음과 명시한 음원 소스, 장비 SVG의 수정·재배포·상업적 이용은 허가하지 않으며 별도 허가가 필요합니다. 기존에 유효하게 부여된 허가는 유지됩니다. 과거 커밋의 이전 녹음 권한은 미확인 상태로 남아 있습니다. 외부 글꼴·라이브러리의 원래 조건을 보존합니다.
 
 Sample provenance and reproducible processing / 음원 출처·재현 방법 — [Original synthesis](docs/original-synth-audio.md).
 
@@ -91,6 +91,6 @@ Audio-profile regression / 음색 구분 회귀 검사
 
     node qa-key-sound-profiles.cjs
 
-Four additional PCM/manifest checks cover original synthesis provenance, waveform/envelope separation, clip integrity and key-role distinctions. These supplement the 36 existing checks. Listening acceptance is separate.
+Four additional PCM/manifest checks cover original synthesis provenance, waveform/envelope separation, clip integrity and key-role distinctions. These supplement the 36 existing checks. The owner selected the original synthesis candidate for the maintained release.
 
 Current synthesis source and review / 현재 합성음 출처·검증 — [Original synthesis](docs/original-synth-audio.md).

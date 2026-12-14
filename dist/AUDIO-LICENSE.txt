@@ -1,0 +1,9 @@
+Keyboard audio is reserved under the repository's ASSET_LICENSE.txt.
+Current PCM, sound presets, dist/key-sound.js, scripts/build-synth-key-sounds.cjs
+and audio embedded in dist/sound-check.html are excluded from the root MIT grant.
+No modification, redistribution or commercial use is granted without separate
+permission, subject to existing valid grants and applicable law/platform terms.
+Ordinary personal play on the maintainer's site is permitted.
+
+현재 타건음과 명시한 생성·재생 소스는 별도 이용 제한을 적용합니다.
+상세 범위와 과거 공개본의 권리 보존은 ASSET_LICENSE.txt를 참조하세요.
