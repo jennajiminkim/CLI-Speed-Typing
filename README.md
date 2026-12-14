@@ -81,6 +81,6 @@ Server environment variables are `CLI_SUPABASE_URL`, `CLI_SUPABASE_PUBLISHABLE_K
 
 Original project source code and documentation are MIT-licensed, subject to the explicit scope in [LICENSE_SCOPE.md](LICENSE_SCOPE.md). The bundled original pixel font retains [its existing MIT notice](dist/FONT-LICENSE.txt).
 
-**Recorded audio and device artwork are excluded from the new MIT grant pending provenance and redistribution confirmation.** Third-party fonts and libraries retain their own terms. The repository is not represented as an unrestricted MIT asset pack. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistributing assets.
+**Device SVGs are excluded from MIT and reserved against modification, redistribution and commercial use. Ceramic/aluminium recordings are third-party material with unverified permission.** See [ASSET_POLICY.md](ASSET_POLICY.md). Third-party fonts and libraries retain their own terms. The repository is not represented as an unrestricted MIT asset pack. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) before redistributing assets.
 
-자체 코드·문서는 MIT를 적용합니다. 녹음 음원과 장비 SVG의 재배포 권한은 별도 확인이 필요하며 이번 허가에 포함하지 않습니다. 외부 글꼴·라이브러리의 원래 조건을 보존합니다.
+자체 코드·문서는 MIT를 적용합니다. 장비 SVG의 수정·재배포·상업적 이용은 허가하지 않습니다. 타인 녹음 음원은 출처·허가 확인이 필요하며 이번 MIT 허가에 포함하지 않습니다. 외부 글꼴·라이브러리의 원래 조건을 보존합니다.

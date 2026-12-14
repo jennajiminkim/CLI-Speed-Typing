@@ -80,3 +80,16 @@ Static/mocked Auth/API checks are not new live security evidence. Historical liv
 Do not submit a claim that all repository assets are unrestricted open source. Resolve or accurately disclose the licensing exclusions before presenting this as a fully cleared open-source package. No program acceptance, eligibility or existing community traction is guaranteed.
 
 **부분 준비 완료.** 신청 소개에 실제 기능·검증 범위·자산 라이선스 제외를 정확히 기재할 수 있도록 문서를 정리했습니다. 음원·SVG 권리 확인과 외부 폰트 배포본 근거가 남아 있어 완전한 공개 준비 완료로 판단하지 않습니다.
+
+
+## Maintainer clarification / 소유자 확인 후 갱신 — 2026-12-14
+
+This supersedes the earlier pending-provenance wording for SVGs. The maintainer confirmed AI-assisted conversation designs and manually edited shapes, and explicitly requested no modification, redistribution or commercial use. ASSET_POLICY.md records this subject to applicable rights/law and GitHub terms. The source-code/documentation MIT grant remains separate.
+
+SVG 제작 경위는 확인되었으며 수정·재배포·상업적 이용 불허 정책을 기록했습니다. 이전 표의 SVG 확인 대기 상태는 이 항목으로 갱신합니다.
+
+The ceramic/aluminium videos were recorded by someone else. Original sources, licenses and permission remain unverified. Original-owner permission or appropriately licensed replacement is needed. This documentation does not clear existing game-hosting rights. No runtime, asset, SQL or historical QA file changed.
+
+도자기·알루미늄은 타인 녹음으로 정정합니다. 현재 게임 사용·공개 저장소 재배포의 허가가 확인되지 않았으며 원 권리자 허가 또는 적절한 대체가 필요합니다.
+
+Readiness remains PARTIAL. The code is offered under MIT with separately restricted SVGs and uncleared recordings. This is not unrestricted licensing of the complete game package or a determination of support-program eligibility.
