@@ -93,3 +93,12 @@ The ceramic/aluminium videos were recorded by someone else. Original sources, li
 도자기·알루미늄은 타인 녹음으로 정정합니다. 현재 게임 사용·공개 저장소 재배포의 허가가 확인되지 않았으며 원 권리자 허가 또는 적절한 대체가 필요합니다.
 
 Readiness remains PARTIAL. The code is offered under MIT with separately restricted SVGs and uncleared recordings. This is not unrestricted licensing of the complete game package or a determination of support-program eligibility.
+
+
+## CC0 replacement candidate / CC0 교체 후보 — 2026-12-14
+
+The user authorized replacement of the two unverified sample groups. The current candidate uses unicaegames' Keyboard Soundpack #1 under CC0 1.0. Source identity, archive/clip hashes, upstream readme, license text and reproduction steps are recorded in docs/licensed-audio-review.md and docs/audio-sources.json. This supersedes the earlier current-bank permission blocker only for the replacement candidate.
+
+사용자가 음원 교체를 승인하여 현재 후보 샘플을 CC0 출처로 교체했습니다. 기존 음원에 관한 이전 검토 결과는 역사적 기록으로 보존합니다. Preview 청취 승인과 별도 병합 승인이 남아 있습니다.
+
+Earlier commits and the existing Production remain on the old bank until separately approved changes. Historical copies of the old recordings remain unresolved. SVG restrictions and external font provenance limitations continue to apply. Readiness remains PARTIAL.
