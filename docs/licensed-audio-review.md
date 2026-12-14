@@ -63,3 +63,11 @@ Measured letter-bank power-spectrum centroid is approximately 994 Hz for ceramic
 Run node qa-key-sound-profiles.cjs for four PCM/manifest regression checks. Browser preview/Practice and the existing suite are rerun for this revision. Subjective listening remains pending.
 
 Revision verification completed on Node.js v24.24.0. Existing regressions passed 36/36 and the new PCM profile suite passed 4/4 (40 total). Local Chromium exercised both preview presets and Practice input. Four variants per preset cycled correctly at 33 ms key pacing, with 28 recorded events per profile including Backspace and Enter. Summed waveform peaks were 0.3417 and 0.2609. Saved settings, Off and retro-option smoke checks passed. These measurements verify signal differences and playback behavior. The owner's listening acceptance remains pending.
+
+## Preview loading diagnosis / Preview 로딩 확인 보완
+
+The owner reported hearing no change on the supplied URL. The earlier deployment overview identified d5d96a5, but selected-output identity on the owner's browser was not established. Cache involvement remains unconfirmed. Add a bank revision marker and versioned script URLs to make loading observable. The settings note reads the revision from the loaded bank and derives 180 ms / 95 ms directly from its encoded first letter clip.
+
+새 버전 표시는 실제 로드된 음원 데이터에서 읽습니다. 도자기 180 ms, 알루미늄 95 ms를 보여주며 이 조치 자체가 새로운 음색 가공을 의미하지 않습니다. 기존 d5d96a5의 PCM 데이터를 유지합니다.
+
+A local Chromium test intercepted the actual AudioBufferSourceNode.start output. The preview first-letter PCM hashes matched ca0bd73a…236dea for ceramic and 3963be69…499b2 for aluminium. Practice captured 24 letter events plus Backspace and Enter for each option, matching exactly that option's six manifest PCM hashes. Reload preserved the selected option. All 40 Node checks passed again. These checks establish selected-file routing and waveform identity. Subjective listening remains the owner's acceptance step.

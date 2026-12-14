@@ -85,6 +85,7 @@ def build(archive_path):
     )
     (ROOT / 'dist/key-sound-samples.js').write_text(
         header + 'window.CLI_KEY_SOUND_SAMPLES = ' + json.dumps(bank, indent=2) + ';\n'
+        + "window.CLI_KEY_SOUND_REVISION = 'cc0-distinct-v2';\n"
     )
     manifest = {
         'title': 'Keyboard Soundpack #1 [Typing and Single Keystrokes]',

@@ -31,3 +31,4 @@ window.CLI_KEY_SOUND_SAMPLES = {
     ]
   }
 };
+window.CLI_KEY_SOUND_REVISION = 'cc0-distinct-v2';

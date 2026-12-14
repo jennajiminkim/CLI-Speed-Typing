@@ -6,6 +6,8 @@
   const settingsDialog = document.getElementById('settingsDialog');
   const settingsButton = document.getElementById('openSettings');
   const previewButton = document.getElementById('previewSound');
+  const settingsNote = document.getElementById('settingsNote');
+  const settingsMessage = settingsNote.textContent;
 
   settingsButton.addEventListener('click', () => settingsDialog.showModal());
   document.getElementById('closeSettings').addEventListener('click', () => settingsDialog.close());
@@ -52,6 +54,15 @@
   }
 
   function updateVolume() {
+    const preset = materials[setting.value];
+    if (preset && window.CLI_KEY_SOUND_REVISION) {
+      const milliseconds = Math.round(atob(preset.letter[0]).length / 2 / 22050 * 1000);
+      const name = setting.selectedOptions[0].textContent;
+      settingsNote.textContent = settingsMessage + ' · ' + window.CLI_KEY_SOUND_REVISION
+        + ' / ' + name + ' / ' + milliseconds + ' ms';
+    } else {
+      settingsNote.textContent = settingsMessage;
+    }
     volume.disabled = setting.value === 'off';
     previewButton.disabled = setting.disabled || volume.disabled || volume.valueAsNumber === 0;
     const percent = volume.value + '%';
