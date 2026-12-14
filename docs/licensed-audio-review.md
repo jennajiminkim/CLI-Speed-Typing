@@ -16,7 +16,7 @@ The source page identifies CC0 and the recorded keyboard as Cherry KC 1000. The 
 
 ## Processing / 가공
 
-Six upstream single-keystroke WAVs produce two tonal profiles. Each profile has four rotating letter hits, one lower/shorter Backspace hit and one slightly heavier Enter hit. Existing profile IDs, labels, volume storage and playback wiring are preserved. The ceramic profile is low-passed at 2800 Hz; the aluminium profile at 4800 Hz. Both are high-passed at 110 Hz. Leading silence is trimmed, Backspace and Enter are slowed slightly, fades are applied and peaks are matched to 0.22 / 0.18 / 0.25 respectively. The final clips use mono 22050 Hz PCM as expected by the existing decoder.
+Twelve upstream single-keystroke WAVs produce two tonal profiles with disjoint source hits. Each profile has four rotating letter hits, one lower/shorter Backspace hit and one slightly heavier Enter hit. Existing profile IDs, labels, volume storage and playback wiring are preserved. The ceramic profile uses lower-pitched, longer hits with a 1800 Hz low-pass and a 5 dB low-body boost. The aluminium profile uses faster, shorter hits with a 500 Hz high-pass and 6200 Hz low-pass. Normal letter lengths are 180 ms and 95 ms respectively. The manifest specifies each role's exact processing and peak target. The final clips use mono 22050 Hz PCM as expected by the existing decoder.
 
 도자기·알루미늄은 서로 다른 EQ 음색을 나타내는 기존 프리셋 이름으로 유지합니다. 실제 녹음은 동일한 Cherry 키보드이며, 이전 두 영상에서 추출한 PCM을 새 파일에 섞지 않았습니다. 합성 레트로 음원과 나머지 게임 코드는 그대로입니다.
 
@@ -50,3 +50,16 @@ This candidate is for a separate branch and Preview review. The user has approve
 - This environment verified browser audio scheduling and decoded waveforms. Subjective listening on speakers/headphones remains the owner's Preview acceptance step.
 
 두 프리셋의 미리 듣기·Practice 연속 입력·삭제·제출·설정 저장을 검증했습니다. 실제 스피커의 청감은 Preview에서 소유자가 확인할 항목으로 남깁니다. 정적·모의 API 테스트를 새로운 운영 인증 검증으로 표현하지 않습니다.
+
+
+## Distinct-profile revision / 두 음색 구분 보완
+
+The owner found the first Preview too similar. That candidate reused the same six source hits with different EQ cutoffs. This revision uses twelve separate hits, a lower/rounder body for ceramic and a shorter/brighter attack for aluminium. Source remains the same CC0 pack. Existing labels are tonal presets.
+
+첫 교체본의 두 소리가 비슷하다는 사용자 피드백에 따라 원본 타건 선택, 피치, 길이와 주파수 처리를 분리했습니다. 도자기는 낮고 둥근 음색, 알루미늄은 짧고 선명한 음색을 목표로 합니다. 실제 재질별 키보드 녹음이라는 주장은 하지 않습니다.
+
+Measured letter-bank power-spectrum centroid is approximately 994 Hz for ceramic and 3271 Hz for aluminium at 22050 Hz PCM. These are objective waveform differences, not a substitute for the owner's subjective listening approval.
+
+Run node qa-key-sound-profiles.cjs for four PCM/manifest regression checks. Browser preview/Practice and the existing suite are rerun for this revision. Subjective listening remains pending.
+
+Revision verification completed on Node.js v24.24.0. Existing regressions passed 36/36 and the new PCM profile suite passed 4/4 (40 total). Local Chromium exercised both preview presets and Practice input. Four variants per preset cycled correctly at 33 ms key pacing, with 28 recorded events per profile including Backspace and Enter. Summed waveform peaks were 0.3417 and 0.2609. Saved settings, Off and retro-option smoke checks passed. These measurements verify signal differences and playback behavior. The owner's listening acceptance remains pending.

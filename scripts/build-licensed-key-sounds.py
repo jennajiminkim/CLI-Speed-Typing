@@ -23,12 +23,17 @@ def build(archive_path):
     bank = {}
     clips = []
     with zipfile.ZipFile(io.BytesIO(archive)) as source:
-        for profile, cutoff in [('ceramic', 2800), ('aluminum', 4800)]:
+        # Separate recorded hits and envelopes keep the two profiles audibly distinct.
+        for profile, numbers_by_kind, cutoff, highpass, speed, body_filter in [
+            ('ceramic', ([2, 7, 9, 12], [25], [20]), 1800, 90, .82, 'bass=g=5:f=220,'),
+            ('aluminum', ([13, 19, 23, 27], [1], [29]), 6200, 500, 1.08, '')
+        ]:
             bank[profile] = {}
+            warm = profile == 'ceramic'
             for kind, numbers, duration, peak in [
-                ('letter', range(1, 5), .160, .22),
-                ('delete', [5], .090, .18),
-                ('enter', [6], .170, .25)
+                ('letter', numbers_by_kind[0], .180 if warm else .095, .28 if warm else .22),
+                ('delete', numbers_by_kind[1], .100 if warm else .060, .22 if warm else .18),
+                ('enter', numbers_by_kind[2], .200 if warm else .120, .30 if warm else .25)
             ]:
                 bank[profile][kind] = []
                 for number in numbers:
@@ -43,11 +48,11 @@ def build(archive_path):
                     threshold = max(map(abs, raw)) * .08
                     onset = next(i for i, value in enumerate(raw) if abs(value) >= threshold)
                     start = max(0, onset - 132) / 44100
-                    pitch = .90 if kind == 'delete' else .95 if kind == 'enter' else 1
+                    pitch = speed * (.90 if kind == 'delete' else .95 if kind == 'enter' else 1)
                     filters = (
                         f'atrim=start={start:.9f},asetpts=PTS-STARTPTS,'
                         f'asetrate={44100 * pitch},aresample={RATE},'
-                        f'highpass=f=110,lowpass=f={cutoff},'
+                        f'highpass=f={highpass},lowpass=f={cutoff},{body_filter}'
                         f'apad=whole_dur={duration},atrim=duration={duration},'
                         f'afade=t=in:d=0.001,afade=t=out:st={duration - .012}:d=0.012'
                     )
@@ -69,7 +74,8 @@ def build(archive_path):
                         'profile': profile, 'kind': kind, 'source_file': filename,
                         'source_sha256': hashlib.sha256(original).hexdigest(),
                         'onset_trim_seconds': start, 'rate_multiplier': pitch,
-                        'lowpass_hz': cutoff, 'duration_seconds': duration,
+                        'highpass_hz': highpass, 'lowpass_hz': cutoff,
+                        'bass_boost_db': 5 if warm else 0, 'duration_seconds': duration,
                         'peak_target': peak, 'pcm_sha256': hashlib.sha256(data).hexdigest()
                     })
     header = (

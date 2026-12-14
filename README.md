@@ -86,3 +86,9 @@ Original project source code and documentation are MIT-licensed, subject to the 
 자체 코드·문서는 MIT를 적용합니다. 장비 SVG의 수정·재배포·상업적 이용은 허가하지 않습니다. 현재 두 녹음 프리셋에는 CC0를 적용합니다. 과거 커밋의 이전 녹음 권한은 미확인 상태로 남아 있습니다. 외부 글꼴·라이브러리의 원래 조건을 보존합니다.
 
 Sample provenance and reproducible processing / 음원 출처·재현 방법 — [CC0 sample replacement](docs/licensed-audio-review.md).
+
+Audio-profile regression / 음색 구분 회귀 검사
+
+    node qa-key-sound-profiles.cjs
+
+Four additional PCM/manifest checks cover separate source hits, waveform/envelope separation, clip integrity and key-role distinctions. These supplement the 36 existing checks. Listening acceptance is separate.
