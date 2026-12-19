@@ -164,4 +164,27 @@ Rebuilding the bank, manifest and listening fixture twice with the same inputs a
 
 ### Preview / Preview 확인
 
-Source deployment and focused browser checks are pending. Listening acceptance on the owner's speakers remains open. Work continues on feature/selected-keyboard-samples, with deployment scoped to Preview.
+Source commit: `9a1e7818c52cb8b6d67428c0185c49a6cb81854c`.
+Vercel deployment `A69mqELgVEk31wX843MNTMKkbEjY` was observed Ready in Preview with that exact commit.
+Game: https://cli-speed-typing-623ahyo6e-jennakim.vercel.app/
+Comparison: https://cli-speed-typing-623ahyo6e-jennakim.vercel.app/sound-check.html
+
+Actual Cloud Chrome UI checks on that deployment:
+
+| Check | Observed evidence | Verdict |
+| --- | --- | --- |
+| Revision and selection | selected-keys-v2, Retro first cue 117 ms; only Aluminum, Retro and Off options | PASS |
+| Retro comparison | Native player advanced to its end at 3.730023 seconds with no media error | PASS for decoding/playback |
+| Preview button | Activated for Retro through the settings UI | PASS for UI execution |
+| Volume and Off | 0 disables Preview, Off disables volume and Preview | PASS |
+| Saved preferences | Retro and 30% persisted through reload | PASS |
+| Practice | Real keyboard interactions submitted all ten actual displayed commands; added and removed one extra letter with Backspace | PASS |
+| Completion | PRACTICE COMPLETE, 10/10, 99.6% accuracy, best combo ×9 | PASS |
+| Theme | Light → Night during the same Practice run, completion and settings remained available | PASS for focused smoke check |
+| Captured audio error query | No errors matched key-sound | PASS for the targeted filter only |
+
+The browser run used Practice and displayed its non-official result. No live official ranked record, user account or database mutation was part of these checks. The main branch was read back at `515fc6795479445c94f7c14780b68aa42463f905`; branch updates were confined to feature/selected-keyboard-samples. No Production deployment was requested or performed.
+
+브라우저에서 새 레트로 재생 종료, 설정 저장, 문자·Backspace·Enter 입력과 Practice 10/10 완료를 확인했습니다. 실제 스피커에서의 음색 승인은 사용자 청취로 확인합니다. 동시 재생 3개가 찬 순간의 추가 입력음 생략은 기존 재생 제한이며, 긴 원음에서도 비교 페이지에 동일하게 적용했습니다.
+
+Browser media-state checks establish decoding and playback progression. Subjective listening acceptance on the owner's speakers remains open.
