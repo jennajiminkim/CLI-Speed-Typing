@@ -24,7 +24,8 @@
   const soundOptions = new Set([...Object.keys(materials), 'typewriter']);
   const samples = new Map();
   const typewriterBuffers = new Map();
-  const typewriterVoiceEnds = [];
+  const voices = new Set();
+  const maxVoices = 3;
   const typewriterKeys = {
     letter: [
       {length: 53, rebound: 20, tone: 490, peak: 0.25},
@@ -40,6 +41,7 @@
   let context;
   let gain;
   let resuming;
+  let soundRequest = 0;
 
   try {
     const saved = localStorage.getItem(storageKey);
@@ -68,7 +70,13 @@
     const percent = volume.value + '%';
     volumeValue.textContent = percent;
     volume.setAttribute('aria-valuetext', percent);
-    if (gain) gain.gain.value = volume.disabled ? 0 : volume.valueAsNumber / 100;
+    if (gain) {
+      const now = context.currentTime;
+      const target = volume.disabled ? 0 : (volume.valueAsNumber / 100) ** 2;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(target, now + .012);
+    }
   }
 
   updateVolume();
@@ -128,59 +136,66 @@
     return buffer;
   }
 
-  function playTypewriter(key) {
-    const now = context.currentTime;
-    while (typewriterVoiceEnds.length && typewriterVoiceEnds[0] <= now) {
-      typewriterVoiceEnds.shift();
-    }
-    // Three overlapping hits at the loudest preset peak still leave mix headroom.
-    if (typewriterVoiceEnds.length >= 3) return;
-
+  function play(material, key) {
+    if (!key || document.hidden || setting.value !== material || volume.valueAsNumber === 0
+      || context.state !== 'running' || voices.size >= maxVoices) return;
     const kind = key === 'preview' ? 'letter' : key;
-    const variant = kind === 'letter' && key !== 'preview'
-      ? nextTypewriterLetter++ % typewriterKeys.letter.length
-      : 0;
+    let buffer;
+    if (material === 'typewriter') {
+      const variant = kind === 'letter' && key !== 'preview'
+        ? nextTypewriterLetter++ % typewriterKeys.letter.length
+        : 0;
+      buffer = typewriterBuffer(kind, variant);
+    } else {
+      const group = materials[material][kind];
+      const encoded = group[key === 'letter' ? nextLetter++ % group.length : 0];
+      if (!samples.has(encoded)) samples.set(encoded, decodeSample(encoded));
+      buffer = samples.get(encoded);
+    }
+    // Three voices at the largest 0.29 peak leave at least 0.13 digital headroom.
     const sound = context.createBufferSource();
-    sound.buffer = typewriterBuffer(kind, variant);
+    sound.buffer = buffer;
     sound.connect(gain);
-    sound.start(now);
-    typewriterVoiceEnds.push(now + sound.buffer.duration);
-    typewriterVoiceEnds.sort((first, second) => first - second);
+    sound.onended = () => {
+      voices.delete(sound);
+      sound.disconnect();
+    };
+    voices.add(sound);
+    try {
+      sound.start();
+    } catch (error) {
+      voices.delete(sound);
+      sound.disconnect();
+      throw error;
+    }
   }
 
-  function play(material, key) {
-    if (!key || setting.value !== material || gain.gain.value === 0 || context.state !== 'running') return;
-    if (material === 'typewriter') {
-      playTypewriter(key);
-      return;
-    }
-    const sound = context.createBufferSource();
-    const group = materials[material][key === 'preview' ? 'letter' : key];
-    const encoded = group[key === 'letter' ? nextLetter++ % group.length : 0];
-    if (!samples.has(encoded)) samples.set(encoded, decodeSample(encoded));
-    sound.buffer = samples.get(encoded);
-    sound.connect(gain);
-    sound.start();
+  function stopSounds() {
+    soundRequest++;
+    for (const sound of voices) sound.stop();
+    voices.clear();
   }
 
   function tap(key) {
     const material = setting.value;
-    if (!soundOptions.has(material) || volume.valueAsNumber === 0) return;
+    if (document.hidden || !soundOptions.has(material) || volume.valueAsNumber === 0) return;
+    const request = ++soundRequest;
     try {
       context ??= new Audio();
       if (!gain) {
         const output = context.createGain();
+        output.gain.value = (volume.valueAsNumber / 100) ** 2;
         output.connect(context.destination);
         gain = output;
         updateVolume();
       }
       if (context.state === 'running') {
         play(material, key);
-      } else if (!resuming) {
-        resuming = context.resume()
-          .then(() => play(material, key))
-          .catch(() => {})
-          .finally(() => { resuming = undefined; });
+      } else {
+        resuming ??= context.resume().finally(() => { resuming = undefined; });
+        resuming.then(() => {
+          if (request === soundRequest) play(material, key);
+        }).catch(() => {});
       }
     } catch {
       // Audio availability must not affect gameplay.
@@ -192,16 +207,24 @@
   }
 
   setting.addEventListener('change', () => {
+    stopSounds();
     try { localStorage.setItem(storageKey, setting.value); } catch {}
     updateVolume();
     tap('preview');
   });
 
   previewButton.addEventListener('click', () => tap('preview'));
-  volume.addEventListener('input', updateVolume);
+  volume.addEventListener('input', () => {
+    if (volume.valueAsNumber === 0) soundRequest++;
+    updateVolume();
+  });
   volume.addEventListener('change', () => {
     try { localStorage.setItem(volumeStorageKey, volume.value); } catch {}
     tap('preview');
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopSounds();
   });
 
   typing.addEventListener('input', event => {

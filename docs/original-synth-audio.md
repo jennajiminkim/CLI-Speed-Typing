@@ -1,6 +1,8 @@
 # Original synthesized keyboard sounds / 독립 합성 타건음
 
-Revision original-synth-v1. Prepared after the owner reported insufficient audible distinction in the recorded CC0 candidates.
+Current improvement candidate: **mechanical-synth-v2** on feature/keyboard-audio-dynamics. Its changes and current verification scope are in [Keyboard audio dynamics QA](keyboard-audio-dynamics-qa.md). The v1 measurements below are preserved historical evidence.
+
+Historical revision original-synth-v1. Prepared after the owner reported insufficient audible distinction in the recorded CC0 candidates.
 
 ## Method / 생성 방식
 

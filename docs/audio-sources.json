@@ -1,5 +1,5 @@
 {
-  "revision": "original-synth-v1",
+  "revision": "mechanical-synth-v2",
   "source": "Original deterministic synthesis in scripts/build-synth-key-sounds.cjs",
   "external_recordings": false,
   "license": "Reserved for current distribution under ASSET_LICENSE.txt; prior valid grants preserved",
@@ -10,97 +10,97 @@
       "profile": "ceramic",
       "kind": "letter",
       "variant": 0,
-      "duration_seconds": 0.14,
+      "duration_seconds": 0.09,
       "peak_target": 0.26,
-      "pcm_sha256": "86f8866569ccdf8668988a23e5f5241263269cd532987099dc8ed0f0ffd1523f"
+      "pcm_sha256": "11983f5f3799066372abdc6c2343fd0b2676738d8789c9113f2b223ceeeede61"
     },
     {
       "profile": "ceramic",
       "kind": "letter",
       "variant": 1,
-      "duration_seconds": 0.14,
+      "duration_seconds": 0.09,
       "peak_target": 0.26,
-      "pcm_sha256": "326ebf68cb0ef4f0b28fc80e5e9f71ea257fe2533f086f193435587c24176505"
+      "pcm_sha256": "931d2b5ca6a6ae0ccd88aabf85a502e4213da6228cdee1cf8eb85d1ecd449b79"
     },
     {
       "profile": "ceramic",
       "kind": "letter",
       "variant": 2,
-      "duration_seconds": 0.14,
+      "duration_seconds": 0.09,
       "peak_target": 0.26,
-      "pcm_sha256": "be824f776966f43c0040177fc31f8ba37753b397130cc5f58bf80c57c04ea751"
+      "pcm_sha256": "cb6e52f21c3ab4ef87e416e0a8a31189fa09e503a1bb3435ba520dedeeacad1a"
     },
     {
       "profile": "ceramic",
       "kind": "letter",
       "variant": 3,
-      "duration_seconds": 0.14,
+      "duration_seconds": 0.09,
       "peak_target": 0.26,
-      "pcm_sha256": "153e5bc259da9dcc1d717e48b2db127d9a25c2f8687259da5c85a6031b147bc2"
+      "pcm_sha256": "d59a8b84471638c4691d8ca4ccfb824abb59a46b4eceb60708310c438fb05043"
     },
     {
       "profile": "ceramic",
       "kind": "delete",
       "variant": 0,
-      "duration_seconds": 0.075,
+      "duration_seconds": 0.055,
       "peak_target": 0.21,
-      "pcm_sha256": "32de88cd3650fd9c32ea91c10e3407e132a782885a9e3d6669747db70910c2ef"
+      "pcm_sha256": "6d2d06650011d33e9367073322c1c0ac76fb29db7a77f7056ae1b6d0e2ff7071"
     },
     {
       "profile": "ceramic",
       "kind": "enter",
       "variant": 0,
-      "duration_seconds": 0.165,
+      "duration_seconds": 0.115,
       "peak_target": 0.29,
-      "pcm_sha256": "4bd3ee613893dde90b88373783a032d6c654bc10b5fd751be152dbf0573b6eb8"
+      "pcm_sha256": "d8fc6e92f6eece6971bee0667bc813c75c6b1d587f98e7504707eb3a5364a857"
     },
     {
       "profile": "aluminum",
       "kind": "letter",
       "variant": 0,
-      "duration_seconds": 0.052,
+      "duration_seconds": 0.065,
       "peak_target": 0.26,
-      "pcm_sha256": "b465ab965254d90f60e45190e98d0e2da655d6f523cc523244d920446ee3f372"
+      "pcm_sha256": "484047e5730d26c737303de8b7ac1d47149db2e277066e1f1b9192a2426bc068"
     },
     {
       "profile": "aluminum",
       "kind": "letter",
       "variant": 1,
-      "duration_seconds": 0.052,
+      "duration_seconds": 0.065,
       "peak_target": 0.26,
-      "pcm_sha256": "d996809655f8e4b9fbd15b0185f1ec4089ce4d479fa841138177552391209792"
+      "pcm_sha256": "0c00db190f4b62bee1b54245ff5535d3d3eb7c9e779998d118438d6e2b1cc848"
     },
     {
       "profile": "aluminum",
       "kind": "letter",
       "variant": 2,
-      "duration_seconds": 0.052,
+      "duration_seconds": 0.065,
       "peak_target": 0.26,
-      "pcm_sha256": "e6ac12c26c7ab45e7a96243c6e10f9b1e53f54cec96074dcc9e461791290b563"
+      "pcm_sha256": "01441b9463820a5e5f9d7a2d15a7c6210bc5b7fe7be76d5f525b97965aeae31c"
     },
     {
       "profile": "aluminum",
       "kind": "letter",
       "variant": 3,
-      "duration_seconds": 0.052,
+      "duration_seconds": 0.065,
       "peak_target": 0.26,
-      "pcm_sha256": "9a17587317704849622eab618ff60d80fab7991219770d8d7accb20941780c75"
+      "pcm_sha256": "264683cbeedc0f967b97064ee939151192794a8df0165f13b2ea2b4e1655d4f8"
     },
     {
       "profile": "aluminum",
       "kind": "delete",
       "variant": 0,
-      "duration_seconds": 0.032,
+      "duration_seconds": 0.04,
       "peak_target": 0.21,
-      "pcm_sha256": "d8fd8f0ec9d20c3efe53db3702d7fb28f590958ce91f4dc34e8f83bb7c924f93"
+      "pcm_sha256": "95dfb5daf7a78451f35cad96b81f5ed3231154dbef7bffaa17f6fee75ee755ae"
     },
     {
       "profile": "aluminum",
       "kind": "enter",
       "variant": 0,
-      "duration_seconds": 0.072,
+      "duration_seconds": 0.085,
       "peak_target": 0.29,
-      "pcm_sha256": "b4374b4e5c574dacdc2e478681657bd231f14719f4a2f8f6a42813922a251c7c"
+      "pcm_sha256": "e2d2a90f45c6370303c9b79c33ac3e901b4dd481ab8c0fcee5fc2c74e5930315"
     }
   ]
 }

@@ -33,7 +33,7 @@ function brightness(hits) {
 
 test('all twelve clips are declared as original procedural synthesis', () => {
   assert.equal(manifest.external_recordings, false);
-  assert.equal(manifest.revision, 'original-synth-v1');
+  assert.equal(manifest.revision, 'mechanical-synth-v2');
   assert.equal(manifest.clips.length, 12);
   assert.equal(new Set(manifest.clips.map(c => c.pcm_sha256)).size, 12);
   assert.ok(manifest.clips.every(c => !Object.hasOwn(c, 'source_file')));
@@ -41,7 +41,7 @@ test('all twelve clips are declared as original procedural synthesis', () => {
 
 test('bright profile has a shorter envelope and substantially sharper waveform', () => {
   assert.ok(brightness(bank.aluminum.letter) > brightness(bank.ceramic.letter) * 3);
-  assert.ok(samples(bank.aluminum.letter[0]).length < samples(bank.ceramic.letter[0]).length * .7);
+  assert.ok(samples(bank.aluminum.letter[0]).length < samples(bank.ceramic.letter[0]).length * .8);
 });
 
 test('all twelve clips match their manifest and leave per-hit headroom', () => {

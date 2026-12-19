@@ -90,7 +90,10 @@ Sample provenance and reproducible processing / 음원 출처·재현 방법 —
 Audio-profile regression / 음색 구분 회귀 검사
 
     node qa-key-sound-profiles.cjs
+    node qa-key-sound-playback.cjs
 
 Four additional PCM/manifest checks cover original synthesis provenance, waveform/envelope separation, clip integrity and key-role distinctions. These supplement the 36 existing checks. The owner selected the original synthesis candidate for the maintained release.
 
 Current synthesis source and review / 현재 합성음 출처·검증 — [Original synthesis](docs/original-synth-audio.md).
+
+Keyboard audio improvement candidate / 타건음 개선 후보 — [changes and QA](docs/keyboard-audio-dynamics-qa.md). The playback suite adds ten deterministic routing/scheduling checks using DOM and Web Audio doubles.
