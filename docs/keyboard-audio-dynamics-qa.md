@@ -72,7 +72,25 @@ Local browser execution is BLOCKED at initial verification. The supplied Chromiu
 
 The Vercel connector returned HTTP 403 when listing this project's deployments. A local Vercel CLI is unavailable. GitHub's existing Preview integration is used, with deployment status and actual Preview checks recorded after the source commit.
 
-Current overall verdict: **PARTIAL**, pending Preview browser checks and owner listening.
+### Executed cloud-browser checks / 실행한 Preview 확인
+
+The authorized cloud Chrome browser remained available after the local browser limitation. It verified Vercel Preview Ready for source commit `9f84e57c786d7ad1586111d71e15e49c83a87839` on the named branch. Deployment ID: `9pELea7MfS6yzbw1BggaKZdpKgBH`.
+
+- Tested game: https://cli-speed-typing-n2ch1fwlc-jennakim.vercel.app/
+- Listening fixture: https://cli-speed-typing-n2ch1fwlc-jennakim.vercel.app/sound-check.html
+- Settings displayed `mechanical-synth-v2 / 도자기 / 90 ms` and `mechanical-synth-v2 / 알루미늄 / 65 ms`.
+- Ordinary keyboard manipulation of the range control reached 0, 25, 50, 75 and 100. At 0 the preview control was disabled. Off disabled the volume and preview controls. This verifies UI behavior; the actual squared gain and ramp are covered by the controlled Node test.
+- Aluminium and volume 50 remained selected after a real page reload. The existing stored preference keys were used.
+- Both native audio elements started, advanced currentTime and reported no media error. Both durations were 1.76 seconds. This verifies decoding/playback, without a subjective claim about physical speakers.
+- One actual Practice run completed all ten displayed strings through keyboard entry and Enter. An extra letter was removed with Backspace in the first string. The run progressed 01/10 through 10/10, displaying PRACTICE COMPLETE, 99.6% accuracy, best combo ×9 and a practice time of 02:03.77. This time includes automation round trips and is not a performance benchmark or an official ranking record.
+- First half used aluminium in Light, second half ceramic in Night. Settings closed back to the input. Retry reset to 00/10 and accepted the first string after returning from the comparison tab.
+- The last 30 captured error-level logs all reported browser-extension metadata delivery errors. A targeted captured-log query for `key-sound` returned zero entries. This is limited captured-log evidence, without claiming an exhaustive clean-console audit.
+
+새 Preview의 버전 표시와 미리 듣기, 실제 키보드 입력을 통한 Practice 완주·Retry·설정 저장·테마 전환을 확인했습니다. 브라우저 파형 계측과 실물 스피커 청취는 수행하지 않았습니다.
+
+The Vercel deployment list still showed Production at main `515fc67`. The source commit only updates the feature branch. Documentation-only follow-up retains exactly the tested game bytes.
+
+Current verdict: **PASS** for the executed automated and browser smoke checks. **PARTIAL** for overall sound acceptance until the owner listens on their own speakers/headphones. Local instrumented-browser measurement remains unavailable; cloud-browser playback and deterministic routing/signal evidence are reported separately.
 
 ## Listening check / 청취 확인
 
