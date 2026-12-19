@@ -85,6 +85,29 @@ The new preference-migration case verifies saved Ceramic → Aluminum and preser
 
 ## Preview review / Preview 확인
 
-Browser checks are pending the source deployment. Owner listening acceptance remains open.
+Source commit: `a0fbefaa77f2682cee226a53a53dc2f78eb653dd`.
+Vercel deployment `DrPbjVWn5wKkZKJEZLthUJSEDLqC` was observed Ready in Preview with that source commit.
+Tested game: https://cli-speed-typing-8obumchmo-jennakim.vercel.app/
+Listening comparison: https://cli-speed-typing-8obumchmo-jennakim.vercel.app/sound-check.html
+
+Cloud Chrome checks were executed through actual UI interactions, without changing application state through injected scripts.
+
+| Check | Actual observation | Verdict |
+| --- | --- | --- |
+| Listening controls | Both native audio players decoded, advanced and ended at 1.76 seconds, with no media error | PASS |
+| Menu | Aluminum, Retro and Off present, Ceramic absent | PASS |
+| Both game previews | Both preview buttons activated; notes showed selected-keys-v1 and 95 ms / 75 ms | PASS for UI execution |
+| Volume and Off | 0 disables preview; Off disables volume and preview | PASS |
+| Reload persistence | Retro and 20% were retained after UI changes and reload | PASS |
+| Actual typing | Practice progressed through ten displayed commands, first five with Retro and last five with Aluminum; normal characters, Backspace and Enter used | PASS |
+| Result | PRACTICE COMPLETE, 10/10, 99.2%, best combo ×4 | PASS |
+| Theme | Light → Night during Practice, settings and result remained usable | PASS for focused smoke check |
+| Error audit | No captured error matched key-sound in a focused query | PASS for that filter only |
+
+The Night screenshot exposed a low-contrast default-blue attribution link. A follow-up changes only that new link to inherit the existing text color. Other UI styling remains intact.
+
+브라우저에서 두 비교 음원의 재생 종료와 Practice 10/10 완주를 확인했습니다. 설정의 프리셋·볼륨 저장과 끄기 동작도 확인했습니다. 실제 스피커에서 느끼는 음색·리듬감의 최종 청취 승인은 사용자 검토 사항입니다.
+
+Browser media-state evidence establishes decode and playback progression. It does not establish subjective sound quality on the owner's speakers. Owner listening acceptance remains open. The exact original Freesound metadata for Retro remains independently unavailable as noted above, with the pinned upstream CC BY declaration retained as evidence.
 
 The listening page plays four slow letter hits, twelve faster hits, Backspace and Enter from the same PCM as the game. Its native-player volume is separate from game settings. Inspect the displayed revision to distinguish this candidate from earlier previews.
