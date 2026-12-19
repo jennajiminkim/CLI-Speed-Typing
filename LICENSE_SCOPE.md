@@ -1,33 +1,19 @@
 # License scope / 라이선스 적용 범위
 
-The root LICENSE retains the standard MIT text for original project code and documentation except the explicitly reserved assets/audio-source files below, and only to the extent of project-held rights.
+The standard root MIT text covers original project code and documentation except the explicit reserved paths below, within project-held rights. External audio, fonts and libraries retain their own terms.
 
-루트 MIT는 아래 제외 항목을 명시한 자체 코드·문서에 적용합니다.
+## Reserved project materials / 별도 제한 자료
 
-## Reserved assets and audio source / 자산·음원 소스 제외
+ASSET_LICENSE.txt reserves the twelve device SVGs and project-owned contributions in dist/key-sound.js, scripts/build-selected-key-sounds.cjs and scripts/build-synth-key-sounds.cjs. Separate permission is required for their modification, redistribution or commercial use. Applicable law/platform rights and valid historical grants are preserved.
 
-ASSET_LICENSE.txt governs all twelve device SVGs, current keyboard sound presets, generated PCM, and the audio-source files listed there. Modification, redistribution and commercial use require separate maintainer permission. The current distribution's reserved paths are:
+장비 SVG와 위 자체 음원 소스는 MIT 제외 대상이며 별도 이용 제한을 유지합니다.
 
-- dist/assets/*.svg
-- dist/key-sound-samples.js
-- dist/key-sound.js
-- scripts/build-synth-key-sounds.cjs
-- Audio embedded in dist/sound-check.html
+## Current external audio / 현재 외부 음원
 
-음원 생성 소스를 통해 동일 자산이 재생성되는 범위까지 분명히 하기 위해 위 음원 관련 소스 파일도 현재 MIT 허가에서 제외합니다. 일반 게임 로직·CSS·서버 코드와 음원 소스의 범위를 구분합니다.
+Recording-derived PCM in dist/key-sound-samples.js and dist/sound-check.html follows dist/AUDIO-LICENSE.txt. The aluminum preset uses CC0 sources from Clatterbox's Tactile pack. The typewriter preset uses excerpts of the requested Appletrumpet/Typewriter typewriter_switch.wav, declared there as CC BY 4.0, with creator credit, source links and modification notes. These audio data retain their upstream permissions, including when embedded in otherwise reserved source files.
 
-## Provenance / 제작 경위
+현재 녹음 기반 음원은 소유자 독자 제한의 예외로 두고 원래의 CC0·CC BY 4.0 조건과 출처를 표시합니다. 전체 게임을 하나의 MIT 자산 묶음으로 소개하지 않습니다.
 
-The SVGs derive from AI-assisted conversation designs and manually edited shapes. The current ceramic/aluminium bank is original procedural synthesis generated without reading external audio. The retro preset is synthesized in dist/key-sound.js. The earlier user-supplied recordings and CC0 candidates retain their actual historical provenance.
+The root MIT notice grants no additional rights in third-party materials. The original pixel font retains dist/FONT-LICENSE.txt. DOSGothic, DungGeunMo and Supabase JS retain upstream terms. Past synthesis candidates offered under MIT and historical CC0 packs keep valid grants. Superseded unverified recordings remain a historical rights issue. No history rewrite or retroactive cancellation occurs.
 
-SVG는 AI 대화 시안과 직접 수정한 도형, 현재 타건음은 AI 협업 절차적 합성으로 제작했습니다. 이전 녹음 자료의 출처를 변경하지 않습니다.
-
-## Historical grants and separate terms / 기존 허가·별도 조건
-
-Earlier public copies carried MIT grants for synthesis code/PCM, and the CC0 source pack retained CC0. This current notice does not revoke any valid prior permissions. Superseded recordings with unverified permission remain a historical issue. No history rewrite is performed.
-
-과거 공개본에 이미 유효하게 부여된 MIT·CC0 등의 허가는 존중하며 이번 정책으로 소급 취소하지 않습니다. 과거 타인 녹음의 권한 문제는 별도 검토 사항입니다.
-
-The original pixel font retains dist/FONT-LICENSE.txt. DOSGothic, DungGeunMo and Supabase JS retain their upstream terms. Statutory exceptions and GitHub public repository view/fork rights remain applicable. No exclusive copyright in every AI-generated element is guaranteed.
-
-See ASSET_POLICY.md and THIRD_PARTY_NOTICES.md.
+See ASSET_POLICY.md, ASSET_LICENSE.txt, dist/AUDIO-LICENSE.txt and THIRD_PARTY_NOTICES.md.

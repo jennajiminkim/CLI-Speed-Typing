@@ -21,22 +21,10 @@
   const storageKey = 'cli-key-sound';
   const volumeStorageKey = 'cli-key-sound-volume';
   const materials = window.CLI_KEY_SOUND_SAMPLES || {};
-  const soundOptions = new Set([...Object.keys(materials), 'typewriter']);
+  const soundOptions = new Set(Object.keys(materials));
   const samples = new Map();
-  const typewriterBuffers = new Map();
   const voices = new Set();
   const maxVoices = 3;
-  const typewriterKeys = {
-    letter: [
-      {length: 53, rebound: 20, tone: 490, peak: 0.25},
-      {length: 49, rebound: 17, tone: 540, peak: 0.26},
-      {length: 55, rebound: 22, tone: 460, peak: 0.24},
-      {length: 51, rebound: 19, tone: 510, peak: 0.25}
-    ],
-    delete: [{length: 37, rebound: 13, tone: 370, peak: 0.23}],
-    enter: [{length: 64, rebound: 24, tone: 320, peak: 0.29}]
-  };
-  let nextTypewriterLetter = 0;
   let nextLetter = 0;
   let context;
   let gain;
@@ -45,12 +33,15 @@
 
   try {
     const saved = localStorage.getItem(storageKey);
-    if (saved === 'off' || soundOptions.has(saved)) setting.value = saved;
+    if (saved === 'ceramic') {
+      setting.value = 'aluminum';
+      localStorage.setItem(storageKey, 'aluminum');
+    } else if (saved === 'off' || soundOptions.has(saved)) setting.value = saved;
     const savedVolume = localStorage.getItem(volumeStorageKey);
     if (savedVolume !== null && /^(100|[1-9]?[0-9])$/.test(savedVolume)) volume.value = savedVolume;
   } catch {}
 
-  if (!Audio || !materials.ceramic) {
+  if (!Audio || !materials.aluminum || !materials.typewriter) {
     setting.value = 'off';
     setting.disabled = true;
   }
@@ -93,65 +84,14 @@
     return buffer;
   }
 
-  function typewriterBuffer(kind, variant) {
-    const id = kind + ':' + variant;
-    if (typewriterBuffers.has(id)) return typewriterBuffers.get(id);
-    const key = typewriterKeys[kind][variant];
-    const rate = context.sampleRate;
-    const buffer = context.createBuffer(1, Math.ceil(key.length * rate / 1000), rate);
-    const wave = buffer.getChannelData(0);
-    const filterStep = hz => 1 - Math.exp(-2 * Math.PI * hz / rate);
-    const upperStep = filterStep(kind === 'letter' ? 3250 : 2350);
-    const lowerStep = filterStep(340);
-    let seed = 421 + variant * 193 + (kind === 'enter' ? 1259 : kind === 'delete' ? 631 : 0);
-    let upperNoise = 0;
-    let lowerNoise = 0;
-    let peak = 0;
-    const bodyPhase = 2 * Math.PI * key.tone / 1000;
-    for (let i = 0; i < wave.length; i++) {
-      const ms = 1000 * i / rate;
-      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-      const white = seed / 2147483648 - 1;
-      upperNoise += (white - upperNoise) * upperStep;
-      lowerNoise += (white - lowerNoise) * lowerStep;
-      const contact = upperNoise - lowerNoise;
-
-      // The switch and bottom-out are close together. The return is quieter and softer.
-      const switchClick = 0.38 * contact * Math.exp(-ms / 1.4);
-      const bottomAge = Math.max(0, ms - 2.2);
-      const bottom = Math.min(1, bottomAge / 0.65) * Math.exp(-bottomAge / 4.2);
-      const body = Math.sin(bodyPhase * bottomAge) + 0.33 * Math.sin(bodyPhase * 1.72 * bottomAge);
-      const down = bottom * (0.78 * contact + (kind === 'enter' ? 0.56 : 0.37) * body);
-      const returnAge = Math.max(0, ms - key.rebound);
-      const lift = Math.min(1, returnAge / 0.8) * Math.exp(-returnAge / 2.8);
-      const up = lift * (0.43 * contact + 0.10 * Math.sin(bodyPhase * 0.82 * returnAge));
-      const fade = Math.max(0, Math.min(1, ms / 0.28, (key.length - ms) / 4));
-      wave[i] = (switchClick + down + up) * fade;
-      peak = Math.max(peak, Math.abs(wave[i]));
-    }
-
-    const scale = key.peak / peak;
-    for (let i = 0; i < wave.length; i++) wave[i] *= scale;
-    typewriterBuffers.set(id, buffer);
-    return buffer;
-  }
-
   function play(material, key) {
     if (!key || document.hidden || setting.value !== material || volume.valueAsNumber === 0
       || context.state !== 'running' || voices.size >= maxVoices) return;
     const kind = key === 'preview' ? 'letter' : key;
-    let buffer;
-    if (material === 'typewriter') {
-      const variant = kind === 'letter' && key !== 'preview'
-        ? nextTypewriterLetter++ % typewriterKeys.letter.length
-        : 0;
-      buffer = typewriterBuffer(kind, variant);
-    } else {
-      const group = materials[material][kind];
-      const encoded = group[key === 'letter' ? nextLetter++ % group.length : 0];
-      if (!samples.has(encoded)) samples.set(encoded, decodeSample(encoded));
-      buffer = samples.get(encoded);
-    }
+    const group = materials[material][kind];
+    const encoded = group[key === 'letter' ? nextLetter++ % group.length : 0];
+    if (!samples.has(encoded)) samples.set(encoded, decodeSample(encoded));
+    const buffer = samples.get(encoded);
     // Three voices at the largest 0.29 peak leave at least 0.13 digital headroom.
     const sound = context.createBufferSource();
     sound.buffer = buffer;

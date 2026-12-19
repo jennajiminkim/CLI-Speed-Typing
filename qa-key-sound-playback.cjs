@@ -35,19 +35,19 @@ class Element {
   close() { this.open = false; this.emit('close'); }
 }
 
-function harness({suspended = false, storageBlocked = false} = {}) {
+function harness({suspended = false, storageBlocked = false, savedPreset} = {}) {
   const ids = ['typing', 'keySound', 'keySoundVolume', 'keySoundVolumeValue',
     'settingsDialog', 'openSettings', 'previewSound', 'settingsNote', 'closeSettings',
     'arena', 'start', 'practice', 'retry'];
   const elements = Object.fromEntries(ids.map(id => [id, new Element()]));
-  elements.keySound.value = 'ceramic';
+  elements.keySound.value = 'aluminum';
   elements.keySoundVolume.value = '100';
   const document = new Element();
   document.getElementById = id => elements[id];
   let context;
   let resolveResume;
   let rejectResume;
-  const stored = new Map();
+  const stored = new Map(savedPreset ? [['cli-key-sound', savedPreset]] : []);
   class AudioContext {
     constructor() {
       context = this;
@@ -158,7 +158,7 @@ test('volume follows a squared curve with a 12 ms smoothing ramp and exact mute 
 });
 
 test('every preset caps a rapid 100-event burst at three simultaneous voices', () => {
-  for (const material of ['ceramic', 'aluminum', 'typewriter']) {
+  for (const material of ['aluminum', 'typewriter']) {
     const h = harness();
     h.select(material);
     h.drain();
@@ -207,11 +207,11 @@ test('hidden tabs stop existing sounds and resume ordinary input after returning
 test('a pending resume plays only the latest requested preset once', async () => {
   const h = harness({suspended: true});
   h.input();
-  h.select('aluminum');
+  h.select('typewriter');
   h.resolveResume();
   await settle();
   assert.equal(h.hits.length, 1);
-  assert.ok(Math.abs(h.hits[0].buffer.duration - .065) < 1 / 22050);
+  assert.ok(Math.abs(h.hits[0].buffer.duration - .075) < 1 / 22050);
 });
 
 test('muting invalidates a pending sound even if volume is restored before resume', async () => {
@@ -242,7 +242,7 @@ test('input routes one cue per edit or Enter and ignores composition and disable
   assert.equal(h.hits.length, 4);
 });
 
-test('the retro preset retains four distinct cached letter buffers', () => {
+test('the recorded retro preset rotates four distinct cached letter buffers', () => {
   const h = harness();
   h.select('typewriter'); h.drain();
   const buffers = [];
@@ -264,4 +264,16 @@ test('audio or storage failure stays isolated and a failed source leaves no occu
   const suspended = harness({suspended: true});
   suspended.input(); suspended.rejectResume(); await settle();
   assert.equal(suspended.hits.length, 0);
+});
+
+test('a saved ceramic preference migrates to aluminum while Off remains Off', () => {
+  const old = harness({savedPreset: 'ceramic'});
+  assert.equal(old.elements.keySound.value, 'aluminum');
+  assert.equal(old.stored.get('cli-key-sound'), 'aluminum');
+  old.input();
+  assert.equal(old.hits.length, 1);
+  const muted = harness({savedPreset: 'off'});
+  muted.input();
+  assert.equal(muted.elements.keySound.value, 'off');
+  assert.equal(muted.hits.length, 0);
 });

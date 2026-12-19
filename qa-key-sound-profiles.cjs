@@ -18,34 +18,31 @@ function samples(encoded) {
   return wave;
 }
 
-function brightness(hits) {
-  let energy = 0;
-  let differenceEnergy = 0;
-  for (const encoded of hits) {
-    const wave = samples(encoded);
-    for (let i = 1; i < wave.length; i++) {
-      energy += wave[i] ** 2;
-      differenceEnergy += (wave[i] - wave[i - 1]) ** 2;
-    }
-  }
-  return differenceEnergy / energy;
-}
-
-test('all twelve clips are declared as original procedural synthesis', () => {
-  assert.equal(manifest.external_recordings, false);
-  assert.equal(manifest.revision, 'mechanical-synth-v2');
+test('the two recording-based presets declare source hashes and licenses', () => {
+  assert.equal(manifest.external_recordings, true);
+  assert.equal(manifest.revision, 'selected-keys-v1');
+  assert.deepEqual(Object.keys(bank).sort(), ['aluminum', 'typewriter']);
+  assert.equal(manifest.sources.length, 7);
   assert.equal(manifest.clips.length, 12);
-  assert.equal(new Set(manifest.clips.map(c => c.pcm_sha256)).size, 12);
-  assert.ok(manifest.clips.every(c => !Object.hasOwn(c, 'source_file')));
+  assert.ok(manifest.sources.every(source => /^[a-f0-9]{64}$/.test(source.sha256)));
+  assert.ok(manifest.clips.every(clip => manifest.sources.some(source => source.sha256 === clip.source_sha256)));
+  assert.ok(manifest.clips.filter(clip => clip.profile === 'aluminum').every(clip => clip.license === 'CC0-1.0'));
+  assert.ok(manifest.clips.filter(clip => clip.profile === 'typewriter').every(clip => clip.license === 'CC-BY-4.0'));
 });
 
-test('bright profile has a shorter envelope and substantially sharper waveform', () => {
-  assert.ok(brightness(bank.aluminum.letter) > brightness(bank.ceramic.letter) * 3);
-  assert.ok(samples(bank.aluminum.letter[0]).length < samples(bank.ceramic.letter[0]).length * .8);
+test('recording-derived profiles have distinct clips and four letter variations each', () => {
+  assert.equal(new Set(manifest.clips.map(clip => clip.pcm_sha256)).size, 12);
+  for (const profile of ['aluminum', 'typewriter']) {
+    assert.equal(new Set(bank[profile].letter).size, 4);
+    assert.ok(manifest.clips.filter(clip => clip.profile === profile).every(clip => clip.duration_seconds <= .121));
+  }
+  const html = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
+  assert.ok(!html.includes('<option value="ceramic">'));
+  assert.ok(html.includes('href="AUDIO-LICENSE.txt"'));
 });
 
 test('all twelve clips match their manifest and leave per-hit headroom', () => {
-  for (const profile of ['ceramic', 'aluminum']) {
+  for (const profile of ['aluminum', 'typewriter']) {
     for (const kind of ['letter', 'delete', 'enter']) {
       const clips = manifest.clips.filter(c => c.profile === profile && c.kind === kind);
       const encoded = bank[profile][kind];
@@ -57,6 +54,8 @@ test('all twelve clips match their manifest and leave per-hit headroom', () => {
         assert.ok(wave.every(Number.isFinite));
         assert.ok(wave.some(value => Math.abs(value) > .05));
         assert.ok(Math.max(...wave.map(Math.abs)) <= .301);
+        const rms = Math.sqrt(wave.reduce((sum, value) => sum + value * value, 0) / wave.length);
+        assert.ok(rms <= clips[i].rms_target + .00003);
         assert.ok(Math.abs(wave.length / 22050 - clips[i].duration_seconds) < 1 / 22050);
         assert.ok(Math.abs(wave[wave.length - 1]) < .003);
       }
@@ -65,7 +64,7 @@ test('all twelve clips match their manifest and leave per-hit headroom', () => {
 });
 
 test('Backspace stays shorter and Enter heavier within each profile', () => {
-  for (const profile of ['ceramic', 'aluminum']) {
+  for (const profile of ['aluminum', 'typewriter']) {
     const byKind = kind => manifest.clips.find(c => c.profile === profile && c.kind === kind);
     assert.ok(byKind('delete').duration_seconds < byKind('letter').duration_seconds);
     assert.ok(byKind('delete').peak_target < byKind('letter').peak_target);

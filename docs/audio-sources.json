@@ -1,106 +1,250 @@
 {
-  "revision": "mechanical-synth-v2",
-  "source": "Original deterministic synthesis in scripts/build-synth-key-sounds.cjs",
-  "external_recordings": false,
-  "license": "Reserved for current distribution under ASSET_LICENSE.txt; prior valid grants preserved",
+  "revision": "selected-keys-v1",
+  "source": "Hash-checked recordings processed by scripts/build-selected-key-sounds.cjs",
+  "external_recordings": true,
+  "license": "Per source: CC0-1.0 for aluminum; CC-BY-4.0 for typewriter, as declared by upstream. See dist/AUDIO-LICENSE.txt.",
   "sample_rate": 22050,
   "format": "Mono signed little-endian 16-bit PCM, embedded as base64",
+  "sources": [
+    {
+      "file": "down-01.mp3",
+      "creator": "StavSounds",
+      "id": 766628,
+      "sha256": "bd0bf47b42eadb6991f8e0ccc849af9a0d55d59d87297ab323348090332f3e73",
+      "license": "CC0-1.0",
+      "download_url": "https://raw.githubusercontent.com/zordhalo/clatterbox/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/down-01.mp3",
+      "license_evidence": "https://github.com/zordhalo/clatterbox/blob/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/CREDITS.md",
+      "original_url": "https://freesound.org/people/StavSounds/sounds/766628/"
+    },
+    {
+      "file": "down-02.mp3",
+      "creator": "StavSounds",
+      "id": 766629,
+      "sha256": "ec4d29b88d66d478e269d15456a9bec695fd8efd03ecbe04ac3c9595733443b2",
+      "license": "CC0-1.0",
+      "download_url": "https://raw.githubusercontent.com/zordhalo/clatterbox/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/down-02.mp3",
+      "license_evidence": "https://github.com/zordhalo/clatterbox/blob/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/CREDITS.md",
+      "original_url": "https://freesound.org/people/StavSounds/sounds/766629/"
+    },
+    {
+      "file": "down-03.mp3",
+      "creator": "StavSounds",
+      "id": 766630,
+      "sha256": "22c487818377e3bb7438e5001bc51b48a69e9a9943127d8054fa47cc9bc868cf",
+      "license": "CC0-1.0",
+      "download_url": "https://raw.githubusercontent.com/zordhalo/clatterbox/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/down-03.mp3",
+      "license_evidence": "https://github.com/zordhalo/clatterbox/blob/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/CREDITS.md",
+      "original_url": "https://freesound.org/people/StavSounds/sounds/766630/"
+    },
+    {
+      "file": "down-04.mp3",
+      "creator": "StavSounds",
+      "id": 766631,
+      "sha256": "78fcafd0fb787180d4bc3d3e6be38deb7fe8223ab210efef8ccf1d04b9ff47a6",
+      "license": "CC0-1.0",
+      "download_url": "https://raw.githubusercontent.com/zordhalo/clatterbox/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/down-04.mp3",
+      "license_evidence": "https://github.com/zordhalo/clatterbox/blob/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/CREDITS.md",
+      "original_url": "https://freesound.org/people/StavSounds/sounds/766631/"
+    },
+    {
+      "file": "enter-down-01.mp3",
+      "creator": "alpinemesh",
+      "id": 627647,
+      "sha256": "bc86b5849da5b66aae8a4be128c39de4d74370fde9b233e210132dd2c4a9169d",
+      "license": "CC0-1.0",
+      "download_url": "https://raw.githubusercontent.com/zordhalo/clatterbox/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/enter-down-01.mp3",
+      "license_evidence": "https://github.com/zordhalo/clatterbox/blob/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/CREDITS.md",
+      "original_url": "https://freesound.org/people/alpinemesh/sounds/627647/"
+    },
+    {
+      "file": "backspace-down-01.mp3",
+      "creator": "yottasounds",
+      "id": 380141,
+      "sha256": "11bbfea9c55a902acdf5360a32d7e0a3d4f36fe4cfc2a8fbec04bc85f089c0d4",
+      "license": "CC0-1.0",
+      "download_url": "https://raw.githubusercontent.com/zordhalo/clatterbox/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/backspace-down-01.mp3",
+      "license_evidence": "https://github.com/zordhalo/clatterbox/blob/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/CREDITS.md",
+      "original_url": "https://freesound.org/people/yottasounds/sounds/380141/"
+    },
+    {
+      "file": "typewriter_switch.wav",
+      "creator": "kingsamas",
+      "sha256": "38970280ef646e9656a5957104963aa6feab317a2f809cec5a1de47726a2ced2",
+      "original_title": "Mechanics_creaking-sling.wav",
+      "original_url": "https://freesound.org/s/135576/",
+      "license": "CC-BY-4.0",
+      "download_url": "https://raw.githubusercontent.com/Appletrumpet/Typewriter/51548ac158a209a78f45110dda6fdf70896cd3a7/public/sfx/typewriter_switch.wav",
+      "license_evidence": "https://github.com/Appletrumpet/Typewriter/blob/51548ac158a209a78f45110dda6fdf70896cd3a7/README.md#credits"
+    }
+  ],
   "clips": [
     {
-      "profile": "ceramic",
-      "kind": "letter",
-      "variant": 0,
-      "duration_seconds": 0.09,
-      "peak_target": 0.26,
-      "pcm_sha256": "11983f5f3799066372abdc6c2343fd0b2676738d8789c9113f2b223ceeeede61"
-    },
-    {
-      "profile": "ceramic",
-      "kind": "letter",
-      "variant": 1,
-      "duration_seconds": 0.09,
-      "peak_target": 0.26,
-      "pcm_sha256": "931d2b5ca6a6ae0ccd88aabf85a502e4213da6228cdee1cf8eb85d1ecd449b79"
-    },
-    {
-      "profile": "ceramic",
-      "kind": "letter",
-      "variant": 2,
-      "duration_seconds": 0.09,
-      "peak_target": 0.26,
-      "pcm_sha256": "cb6e52f21c3ab4ef87e416e0a8a31189fa09e503a1bb3435ba520dedeeacad1a"
-    },
-    {
-      "profile": "ceramic",
-      "kind": "letter",
-      "variant": 3,
-      "duration_seconds": 0.09,
-      "peak_target": 0.26,
-      "pcm_sha256": "d59a8b84471638c4691d8ca4ccfb824abb59a46b4eceb60708310c438fb05043"
-    },
-    {
-      "profile": "ceramic",
-      "kind": "delete",
-      "variant": 0,
-      "duration_seconds": 0.055,
-      "peak_target": 0.21,
-      "pcm_sha256": "6d2d06650011d33e9367073322c1c0ac76fb29db7a77f7056ae1b6d0e2ff7071"
-    },
-    {
-      "profile": "ceramic",
-      "kind": "enter",
-      "variant": 0,
-      "duration_seconds": 0.115,
-      "peak_target": 0.29,
-      "pcm_sha256": "d8fc6e92f6eece6971bee0667bc813c75c6b1d587f98e7504707eb3a5364a857"
-    },
-    {
       "profile": "aluminum",
       "kind": "letter",
       "variant": 0,
-      "duration_seconds": 0.065,
+      "duration_seconds": 0.09501133786848072,
       "peak_target": 0.26,
-      "pcm_sha256": "484047e5730d26c737303de8b7ac1d47149db2e277066e1f1b9192a2426bc068"
+      "rms_target": 0.028,
+      "pcm_sha256": "08bac889307f338d55f48e2ad01d881865588f31aeff507dca13456752265518",
+      "source_file": "down-01.mp3",
+      "source_sha256": "bd0bf47b42eadb6991f8e0ccc849af9a0d55d59d87297ab323348090332f3e73",
+      "license": "CC0-1.0",
+      "trim_start_seconds": 0.006120181405895692,
+      "playback_rate": 1
     },
     {
       "profile": "aluminum",
       "kind": "letter",
       "variant": 1,
-      "duration_seconds": 0.065,
+      "duration_seconds": 0.09201814058956916,
       "peak_target": 0.26,
-      "pcm_sha256": "0c00db190f4b62bee1b54245ff5535d3d3eb7c9e779998d118438d6e2b1cc848"
+      "rms_target": 0.028,
+      "pcm_sha256": "f87e28d3fb7998b664c9ba5afc9ae67f22a7d3ae5cbb125c76a533916d598df4",
+      "source_file": "down-02.mp3",
+      "source_sha256": "ec4d29b88d66d478e269d15456a9bec695fd8efd03ecbe04ac3c9595733443b2",
+      "license": "CC0-1.0",
+      "trim_start_seconds": 0.025848072562358274,
+      "playback_rate": 1
     },
     {
       "profile": "aluminum",
       "kind": "letter",
       "variant": 2,
-      "duration_seconds": 0.065,
+      "duration_seconds": 0.1,
       "peak_target": 0.26,
-      "pcm_sha256": "01441b9463820a5e5f9d7a2d15a7c6210bc5b7fe7be76d5f525b97965aeae31c"
+      "rms_target": 0.028,
+      "pcm_sha256": "72e72fee674671e695a36d8db212e24da6edcc42f35675a21462b2491a5b9c58",
+      "source_file": "down-03.mp3",
+      "source_sha256": "22c487818377e3bb7438e5001bc51b48a69e9a9943127d8054fa47cc9bc868cf",
+      "license": "CC0-1.0",
+      "trim_start_seconds": 0.008342403628117914,
+      "playback_rate": 1
     },
     {
       "profile": "aluminum",
       "kind": "letter",
       "variant": 3,
-      "duration_seconds": 0.065,
+      "duration_seconds": 0.09700680272108844,
       "peak_target": 0.26,
-      "pcm_sha256": "264683cbeedc0f967b97064ee939151192794a8df0165f13b2ea2b4e1655d4f8"
+      "rms_target": 0.028,
+      "pcm_sha256": "45268a62e644507febf14ea2946849e34f5be7b82f6b98b952926c0877b80f51",
+      "source_file": "down-04.mp3",
+      "source_sha256": "78fcafd0fb787180d4bc3d3e6be38deb7fe8223ab210efef8ccf1d04b9ff47a6",
+      "license": "CC0-1.0",
+      "trim_start_seconds": 0.013421768707482993,
+      "playback_rate": 1
     },
     {
       "profile": "aluminum",
       "kind": "delete",
       "variant": 0,
-      "duration_seconds": 0.04,
+      "duration_seconds": 0.055011337868480725,
       "peak_target": 0.21,
-      "pcm_sha256": "95dfb5daf7a78451f35cad96b81f5ed3231154dbef7bffaa17f6fee75ee755ae"
+      "rms_target": 0.02,
+      "pcm_sha256": "7a0cf07d711d725e95d00e09c41a0859783c9f27db660fcffe3515594cf2550b",
+      "source_file": "backspace-down-01.mp3",
+      "source_sha256": "11bbfea9c55a902acdf5360a32d7e0a3d4f36fe4cfc2a8fbec04bc85f089c0d4",
+      "license": "CC0-1.0",
+      "trim_start_seconds": 0.00788888888888889,
+      "playback_rate": 0.92
     },
     {
       "profile": "aluminum",
       "kind": "enter",
       "variant": 0,
-      "duration_seconds": 0.085,
+      "duration_seconds": 0.12,
       "peak_target": 0.29,
-      "pcm_sha256": "e2d2a90f45c6370303c9b79c33ac3e901b4dd481ab8c0fcee5fc2c74e5930315"
+      "rms_target": 0.036,
+      "pcm_sha256": "16c6306dfe77697bca6d6e70b46931dc57d5beef9d61521998fc43ef7a44b3a1",
+      "source_file": "enter-down-01.mp3",
+      "source_sha256": "bc86b5849da5b66aae8a4be128c39de4d74370fde9b233e210132dd2c4a9169d",
+      "license": "CC0-1.0",
+      "trim_start_seconds": 0.005258503401360544,
+      "playback_rate": 0.96
+    },
+    {
+      "profile": "typewriter",
+      "kind": "letter",
+      "variant": 0,
+      "duration_seconds": 0.07501133786848073,
+      "peak_target": 0.26,
+      "rms_target": 0.028,
+      "pcm_sha256": "60c9664c01019d631097986e45fa2d06a4c547a56db600de2251d5f347f7a564",
+      "source_file": "typewriter_switch.wav",
+      "source_sha256": "38970280ef646e9656a5957104963aa6feab317a2f809cec5a1de47726a2ced2",
+      "license": "CC-BY-4.0",
+      "trim_start_seconds": 0.09,
+      "playback_rate": 1
+    },
+    {
+      "profile": "typewriter",
+      "kind": "letter",
+      "variant": 1,
+      "duration_seconds": 0.07002267573696146,
+      "peak_target": 0.26,
+      "rms_target": 0.028,
+      "pcm_sha256": "dd9f193cd414ac5952ad3d472e771b2c5f29b5757411d9f92ea4958004ffcc70",
+      "source_file": "typewriter_switch.wav",
+      "source_sha256": "38970280ef646e9656a5957104963aa6feab317a2f809cec5a1de47726a2ced2",
+      "license": "CC-BY-4.0",
+      "trim_start_seconds": 0.125,
+      "playback_rate": 1
+    },
+    {
+      "profile": "typewriter",
+      "kind": "letter",
+      "variant": 2,
+      "duration_seconds": 0.08,
+      "peak_target": 0.26,
+      "rms_target": 0.028,
+      "pcm_sha256": "373ad1720e605b39b21d77bca2e1a6710481685efedc343a6178d76b066bf93d",
+      "source_file": "typewriter_switch.wav",
+      "source_sha256": "38970280ef646e9656a5957104963aa6feab317a2f809cec5a1de47726a2ced2",
+      "license": "CC-BY-4.0",
+      "trim_start_seconds": 0.16,
+      "playback_rate": 1
+    },
+    {
+      "profile": "typewriter",
+      "kind": "letter",
+      "variant": 3,
+      "duration_seconds": 0.07301587301587302,
+      "peak_target": 0.26,
+      "rms_target": 0.028,
+      "pcm_sha256": "97929795de5c6afe0105fb47b953e713833dfc5a4531fadb8ea1c7b48b17cf5f",
+      "source_file": "typewriter_switch.wav",
+      "source_sha256": "38970280ef646e9656a5957104963aa6feab317a2f809cec5a1de47726a2ced2",
+      "license": "CC-BY-4.0",
+      "trim_start_seconds": 0.195,
+      "playback_rate": 1
+    },
+    {
+      "profile": "typewriter",
+      "kind": "delete",
+      "variant": 0,
+      "duration_seconds": 0.05002267573696145,
+      "peak_target": 0.21,
+      "rms_target": 0.02,
+      "pcm_sha256": "6d7d1c366c07f0e856c7798d3b9a336976b68687c2db82aed75c47c9bf95df52",
+      "source_file": "typewriter_switch.wav",
+      "source_sha256": "38970280ef646e9656a5957104963aa6feab317a2f809cec5a1de47726a2ced2",
+      "license": "CC-BY-4.0",
+      "trim_start_seconds": 0.145,
+      "playback_rate": 0.9
+    },
+    {
+      "profile": "typewriter",
+      "kind": "enter",
+      "variant": 0,
+      "duration_seconds": 0.11002267573696145,
+      "peak_target": 0.29,
+      "rms_target": 0.036,
+      "pcm_sha256": "1a2e9fde621ec24cdfcae3104fb0423b4c00bcf9dae1bcd93b95910ca9a0a197",
+      "source_file": "typewriter_switch.wav",
+      "source_sha256": "38970280ef646e9656a5957104963aa6feab317a2f809cec5a1de47726a2ced2",
+      "license": "CC-BY-4.0",
+      "trim_start_seconds": 0.1,
+      "playback_rate": 0.82
     }
   ]
 }

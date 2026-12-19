@@ -1,9 +1,47 @@
-Keyboard audio is reserved under the repository's ASSET_LICENSE.txt.
-Current PCM, sound presets, dist/key-sound.js, scripts/build-synth-key-sounds.cjs
-and audio embedded in dist/sound-check.html are excluded from the root MIT grant.
-No modification, redistribution or commercial use is granted without separate
-permission, subject to existing valid grants and applicable law/platform terms.
-Ordinary personal play on the maintainer's site is permitted.
+CLI Speed Typing — current recording-based keyboard sounds
+Revision selected-keys-v1 / 2026-12-19
 
-현재 타건음과 명시한 생성·재생 소스는 별도 이용 제한을 적용합니다.
-상세 범위와 과거 공개본의 권리 보존은 ASSET_LICENSE.txt를 참조하세요.
+ALUMINUM PRESET / 알루미늄 옵션
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Keyboard recordings by StavSounds, Enter by alpinemesh, and the recording adapted
+for Backspace by yottasounds. Retrieved from the CC0 Tactile pack in Clatterbox.
+Sources:
+https://freesound.org/people/StavSounds/sounds/766628/
+https://freesound.org/people/StavSounds/sounds/766629/
+https://freesound.org/people/StavSounds/sounds/766630/
+https://freesound.org/people/StavSounds/sounds/766631/
+https://freesound.org/people/alpinemesh/sounds/627647/
+https://freesound.org/people/yottasounds/sounds/380141/
+Pack credits:
+https://github.com/zordhalo/clatterbox/blob/0b6049a7a1ce267c84f9c49d18b3ae2292914ea1/src-tauri/resources/packs/tactile/CREDITS.md
+
+This is the user-approved publicly usable alternative to Orange Deluxe.
+The preset name identifies the sound option. The sources do not establish that
+all recordings came from an aluminium keyboard.
+
+RETRO TYPEWRITER PRESET / 타자기·레트로 옵션
+Mechanics_creaking-sling.wav by kingsamas, distributed as typewriter_switch.wav
+in Appletrumpet/Typewriter by Silvan Guntlin.
+CC BY 4.0, as declared in that project's audio credits:
+https://creativecommons.org/licenses/by/4.0/
+Original reference: https://freesound.org/s/135576/
+Distributed source:
+https://github.com/Appletrumpet/Typewriter/blob/51548ac158a209a78f45110dda6fdf70896cd3a7/public/sfx/typewriter_switch.wav
+License/credit evidence:
+https://github.com/Appletrumpet/Typewriter/blob/51548ac158a209a78f45110dda6fdf70896cd3a7/README.md#credits
+
+Adaptation by the CLI Speed Typing project, maintained by Hong Jimin:
+mono downmix and resampling, short excerpts, small playback-rate changes for
+Backspace/Enter, DC removal, edge fades and level matching. Four ordinary-key
+variations are different excerpts of the same machine-switch recording.
+The recording is classified upstream as a machine-switch effect.
+Attribution and CC BY 4.0 terms remain with these excerpts and embedded PCM.
+
+한국어 안내
+현재 두 타건음은 외부 녹음에서 가공했습니다. 알루미늄 후보에는 CC0,
+레트로에는 위 저장소에 표시된 CC BY 4.0을 적용하며 출처와 가공 내용을
+표시합니다. 원본 WAV의 구간을 나누어 일반 키·Backspace·Enter를 구성했습니다.
+프로젝트의 별도 자산 이용 제한은 이 외부 음원의 원래 허가를 축소하지 않습니다.
+정확한 파일 해시·가공 구간은 저장소 docs/audio-sources.json에 있습니다.
+게임 코드·장비 SVG·과거 자체 합성음에는 각각 LICENSE_SCOPE.md와
+ASSET_LICENSE.txt에 명시된 해당 조건을 적용합니다.
