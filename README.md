@@ -81,9 +81,9 @@ Server environment variables are `CLI_SUPABASE_URL`, `CLI_SUPABASE_PUBLISHABLE_K
 
 Original project source code and documentation are MIT-licensed, subject to the explicit scope in [LICENSE_SCOPE.md](LICENSE_SCOPE.md). The bundled original pixel font retains [its existing MIT notice](dist/FONT-LICENSE.txt).
 
-**Device SVGs and listed project-owned audio source code remain separately reserved.** See [ASSET_LICENSE.txt](ASSET_LICENSE.txt). Current recording-derived audio follows the CC0 and CC BY 4.0 terms and credits in [AUDIO-LICENSE.txt](dist/AUDIO-LICENSE.txt). These external audio data retain their upstream permissions. Fonts and libraries keep their own terms. The package combines multiple licensing scopes. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+**Device SVGs and listed project-owned audio source code remain separately reserved.** See [ASSET_LICENSE.txt](ASSET_LICENSE.txt). Current recording-derived audio follows the CC0 terms and credits in [AUDIO-LICENSE.txt](dist/AUDIO-LICENSE.txt). These external audio data retain their upstream permissions. Fonts and libraries keep their own terms. The package combines multiple licensing scopes. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-장비 SVG와 자체 음원 소스의 별도 이용 제한을 유지합니다. 현재 타건음 후보는 외부 녹음 기반이며 원래 CC0·CC BY 4.0 조건을 적용합니다. 과거 유효한 허가와 녹음 출처는 보존합니다. [선택 음원과 검증](docs/selected-keyboard-samples.md)을 참고하세요.
+장비 SVG와 자체 음원 소스의 별도 이용 제한을 유지합니다. 현재 타건음 후보는 외부 녹음 기반이며 원래 CC0 조건을 적용합니다. 과거 유효한 허가와 녹음 출처는 보존합니다. [선택 음원과 검증](docs/selected-keyboard-samples.md)을 참고하세요.
 
 Sample provenance and reproducible processing / 음원 출처·재현 방법 — [Selected recordings](docs/selected-keyboard-samples.md).
 
@@ -92,7 +92,7 @@ Audio-profile regression / 음색 구분 회귀 검사
     node qa-key-sound-profiles.cjs
     node qa-key-sound-playback.cjs
 
-Four PCM/manifest checks cover source declarations, profile separation, clip integrity and key-role distinctions. These supplement the 36 existing checks. Historical synthesis verification is preserved. The current branch uses the selected recording-based candidate.
+Five PCM/manifest checks cover source declarations, profile separation, clip integrity and key-role distinctions. These supplement the 36 existing checks. Historical synthesis verification is preserved. The current branch uses the selected recording-based candidate.
 
 Current audio source and review / 현재 음원 출처·검증 — [Selected recordings](docs/selected-keyboard-samples.md).
 

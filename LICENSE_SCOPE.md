@@ -10,9 +10,9 @@ ASSET_LICENSE.txt reserves the twelve device SVGs and project-owned contribution
 
 ## Current external audio / 현재 외부 음원
 
-Recording-derived PCM in dist/key-sound-samples.js and dist/sound-check.html follows dist/AUDIO-LICENSE.txt. The aluminum preset uses CC0 sources from Clatterbox's Tactile pack. The typewriter preset uses excerpts of the requested Appletrumpet/Typewriter typewriter_switch.wav, declared there as CC BY 4.0, with creator credit, source links and modification notes. These audio data retain their upstream permissions, including when embedded in otherwise reserved source files.
+Recording-derived PCM in dist/key-sound-samples.js and dist/sound-check.html follows dist/AUDIO-LICENSE.txt. The aluminum preset uses CC0 sources from Clatterbox's Tactile pack. The typewriter preset uses the owner-supplied key_1.wav, key_2.wav, key_3.wav and return.wav, byte-identical to the pinned Appletrumpet/Typewriter files declared CC0. Creator credit, source links and processing notes are retained. These audio data retain their upstream permissions, including when embedded in otherwise reserved source files.
 
-현재 녹음 기반 음원은 소유자 독자 제한의 예외로 두고 원래의 CC0·CC BY 4.0 조건과 출처를 표시합니다. 전체 게임을 하나의 MIT 자산 묶음으로 소개하지 않습니다.
+현재 녹음 기반 음원은 소유자 독자 제한의 예외로 두고 원래의 CC0 조건과 출처를 표시합니다. 전체 게임을 하나의 MIT 자산 묶음으로 소개하지 않습니다.
 
 The root MIT notice grants no additional rights in third-party materials. The original pixel font retains dist/FONT-LICENSE.txt. DOSGothic, DungGeunMo and Supabase JS retain upstream terms. Past synthesis candidates offered under MIT and historical CC0 packs keep valid grants. Superseded unverified recordings remain a historical rights issue. No history rewrite or retroactive cancellation occurs.
 

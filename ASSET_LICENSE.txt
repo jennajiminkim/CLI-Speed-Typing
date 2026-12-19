@@ -16,8 +16,9 @@ maintainer's site, including browser operations necessary for playback, is permi
 External audio exception
 Current recording-derived PCM in dist/key-sound-samples.js and audio embedded in
 dist/sound-check.html carry source-specific terms. The aluminum preset is derived
-from CC0 recordings. The retro preset is derived from typewriter_switch.wav under
-CC BY 4.0 as declared by Appletrumpet/Typewriter. These audio data are excluded
+from CC0 recordings. The retro preset is derived from the owner-selected
+key_1/key_2/key_3/return files declared CC0 by Appletrumpet/Typewriter.
+These audio data are excluded
 from the reserved restrictions above and retain their applicable upstream rights.
 See dist/AUDIO-LICENSE.txt and docs/audio-sources.json for credits and changes.
 The same exception applies to licensed third-party data embedded in source files.
@@ -35,6 +36,6 @@ and manually edited shapes. Exclusive copyright in every AI element is not guara
 그 재생에 필요한 브라우저 동작은 허용합니다.
 
 현재 녹음 기반 타건음에는 별도 예외를 적용합니다. 알루미늄 후보의 CC0와
-레트로 음원의 CC BY 4.0 및 출처·가공 표시는 원래 조건을 따릅니다.
+레트로 음원의 CC0 및 출처·가공 표시는 원래 조건을 따릅니다.
 외부 음원과 해당 PCM에는 위의 프로젝트 독자 이용 제한을 적용하지 않습니다.
 과거에 유효하게 부여된 MIT·CC0 등 허가와 법률·플랫폼상 권리는 존중합니다.

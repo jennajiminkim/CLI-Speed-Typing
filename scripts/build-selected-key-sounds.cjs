@@ -6,9 +6,9 @@ const crypto = require('node:crypto');
 const {execFileSync} = require('node:child_process');
 const root = path.join(__dirname, '..');
 const sourceDir = process.argv[2];
-if (!sourceDir) throw Error('Provide the directory containing the seven credited source files. See docs/selected-keyboard-samples.md.');
+if (!sourceDir) throw Error('Provide the directory containing the ten credited source files. See docs/selected-keyboard-samples.md.');
 const rate = 22050;
-const revision = 'selected-keys-v1';
+const revision = 'selected-keys-v2';
 const packCommit = '0b6049a7a1ce267c84f9c49d18b3ae2292914ea1';
 const typewriterCommit = '51548ac158a209a78f45110dda6fdf70896cd3a7';
 const sources = [
@@ -18,16 +18,22 @@ const sources = [
   {file: 'down-04.mp3', creator: 'StavSounds', id: 766631, sha256: '78fcafd0fb787180d4bc3d3e6be38deb7fe8223ab210efef8ccf1d04b9ff47a6'},
   {file: 'enter-down-01.mp3', creator: 'alpinemesh', id: 627647, sha256: 'bc86b5849da5b66aae8a4be128c39de4d74370fde9b233e210132dd2c4a9169d'},
   {file: 'backspace-down-01.mp3', creator: 'yottasounds', id: 380141, sha256: '11bbfea9c55a902acdf5360a32d7e0a3d4f36fe4cfc2a8fbec04bc85f089c0d4'},
-  {file: 'typewriter_switch.wav', creator: 'kingsamas', sha256: '38970280ef646e9656a5957104963aa6feab317a2f809cec5a1de47726a2ced2',
-    original_title: 'Mechanics_creaking-sling.wav', original_url: 'https://freesound.org/s/135576/'}
+  {file: 'key_1.wav', creator: 'BMacZero', id: 160678, sha256: '78d46cbccb8f9712c507e51102de4115d566fcd538c314bbeaddfcbd2146d8b5',
+    original_title: 'typewriter.wav', git_blob_sha: 'ae08a68008442351594ffabdcda79ca379057b4f'},
+  {file: 'key_2.wav', creator: 'yottasounds', id: 380137, sha256: 'f70cfbd7d2c5020bb0212b1d804b429b43e1403967d76599466a02a2d444c4a6',
+    original_title: 'Typewriter - single key - type 2.wav', git_blob_sha: '457503a68a233df68681e7dec79fb35ede0833e4'},
+  {file: 'key_3.wav', creator: 'knufds', id: 345955, sha256: '8ecf2c9b4c580afcacbb7650f4e38e5929b607b4bc6ad2e742205232b4e1f0eb',
+    original_title: 'Typewriter bell & carriage reset (carriage thunk excerpt)', git_blob_sha: '4c9de4418c88fdd0e11261df4cf54161ca73ea28'},
+  {file: 'return.wav', creator: 'knufds', id: 345955, sha256: 'accc5320c4325df089019265e704910c807aacec7e8354f56f2b0d87d732fee3',
+    original_title: 'Typewriter bell & carriage reset', git_blob_sha: '532f712c68643e5b78f2e3cd299e1a587a9952ef'}
 ];
 const decoded = new Map();
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 for (const source of sources) {
   const isTypewriter = source.file.endsWith('.wav');
-  source.license = isTypewriter ? 'CC-BY-4.0' : 'CC0-1.0';
+  source.license = 'CC0-1.0';
   source.download_url = isTypewriter
-    ? `https://raw.githubusercontent.com/Appletrumpet/Typewriter/${typewriterCommit}/public/sfx/typewriter_switch.wav`
+    ? `https://raw.githubusercontent.com/Appletrumpet/Typewriter/${typewriterCommit}/public/sfx/${source.file}`
     : `https://raw.githubusercontent.com/zordhalo/clatterbox/${packCommit}/src-tauri/resources/packs/tactile/${source.file}`;
   source.license_evidence = isTypewriter
     ? `https://github.com/Appletrumpet/Typewriter/blob/${typewriterCommit}/README.md#credits`
@@ -80,9 +86,9 @@ function addClip(profile, kind, variant, file, duration, start, speed = 1) {
 for (let i = 0; i < 4; i++) addClip('aluminum', 'letter', i, `down-0${i + 1}.mp3`, [.095, .092, .100, .097][i], null);
 addClip('aluminum', 'delete', 0, 'backspace-down-01.mp3', .055, null, .92);
 addClip('aluminum', 'enter', 0, 'enter-down-01.mp3', .120, null, .96);
-for (let i = 0; i < 4; i++) addClip('typewriter', 'letter', i, 'typewriter_switch.wav', [.075, .070, .080, .073][i], [.09, .125, .16, .195][i]);
-addClip('typewriter', 'delete', 0, 'typewriter_switch.wav', .050, .145, .90);
-addClip('typewriter', 'enter', 0, 'typewriter_switch.wav', .110, .100, .82);
+for (let i = 0; i < 3; i++) addClip('typewriter', 'letter', i, `key_${i + 1}.wav`, [5600 / 48000, .270, 15361 / 48000][i], 0);
+addClip('typewriter', 'delete', 0, 'key_1.wav', .075, 0, .90);
+addClip('typewriter', 'enter', 0, 'return.wav', 1, 0);
 
 fs.writeFileSync(path.join(root, 'dist/key-sound-samples.js'),
   '// Licensed recording-derived keyboard audio. See AUDIO-LICENSE.txt and docs/audio-sources.json.\n'
@@ -90,19 +96,32 @@ fs.writeFileSync(path.join(root, 'dist/key-sound-samples.js'),
   + 'window.CLI_KEY_SOUND_REVISION = ' + JSON.stringify(revision) + ';\n');
 fs.writeFileSync(path.join(root, 'docs/audio-sources.json'), JSON.stringify({revision,
   source: 'Hash-checked recordings processed by scripts/build-selected-key-sounds.cjs', external_recordings: true,
-  license: 'Per source: CC0-1.0 for aluminum; CC-BY-4.0 for typewriter, as declared by upstream. See dist/AUDIO-LICENSE.txt.',
+  license: 'CC0-1.0 for all current recording-derived audio. See dist/AUDIO-LICENSE.txt.',
   sample_rate: rate, format: 'Mono signed little-endian 16-bit PCM, embedded as base64', sources, clips}, null, 2) + '\n');
 
 function demo(profile) {
   const hits = [];
+  let activeUntil = [];
+  let nextLetter = 0;
   let cursor = 0;
-  for (let i = 0; i < 16; i++) {
-    hits.push({at: cursor, pcm: Buffer.from(bank[profile].letter[i % 4], 'base64')});
-    cursor += i < 4 ? .18 : .045;
+  function hit(kind, variant, at) {
+    const pcm = Buffer.from(bank[profile][kind][variant], 'base64');
+    activeUntil = activeUntil.filter(end => end > at);
+    // Match the game's existing three-voice admission rule in the fast sequence.
+    if (activeUntil.length >= 3) return;
+    hits.push({at, pcm});
+    activeUntil.push(at + pcm.length / 2 / rate);
+    if (kind === 'letter') nextLetter++;
   }
-  hits.push({at: cursor, pcm: Buffer.from(bank[profile].delete[0], 'base64')});
-  hits.push({at: cursor + .20, pcm: Buffer.from(bank[profile].enter[0], 'base64')});
-  const mix = new Float64Array(Math.ceil((cursor + .50) * rate));
+  for (let i = 0; i < 16; i++) {
+    hit('letter', nextLetter % bank[profile].letter.length, cursor);
+    cursor += i < 4 ? .36 : .045;
+  }
+  cursor += .35;
+  hit('delete', 0, cursor);
+  hit('enter', 0, cursor + .20);
+  const enterDuration = Buffer.from(bank[profile].enter[0], 'base64').length / 2 / rate;
+  const mix = new Float64Array(Math.ceil((cursor + .40 + enterDuration) * rate));
   for (const hit of hits) {
     const start = Math.round(hit.at * rate);
     for (let i = 0; i < hit.pcm.length / 2; i++) mix[start + i] += hit.pcm.readInt16LE(i * 2) / 32768;
@@ -125,8 +144,8 @@ fs.writeFileSync(path.join(root, 'dist/sound-check.html'), `<!doctype html>
 <title>CLI Speed Typing · Selected Key Sounds</title>
 <style>body{margin:0;background:#101627;color:#edf3ff;font:17px/1.7 system-ui,sans-serif}main{max-width:640px;margin:48px auto;padding:24px}section{border:1px solid #53617c;border-radius:12px;padding:22px;margin:24px 0}h1{font-size:25px}h2{font-size:20px;margin-top:0}audio{width:100%}small{color:#afbdd4}a{color:#00ed83}</style>
 <main><h1>두 가지 타건음 비교</h1><small>${revision} · 허가된 녹음 기반 후보</small>
-<p>느린 입력 4번, 빠른 입력 12번, Backspace, Enter 순서입니다. 게임과 동일한 PCM이며 이 재생기의 음량은 게임 설정과 별도로 조절됩니다.</p>
+<p>느린 입력 4번, 빠른 입력 12번 요청, Backspace, Enter 순서입니다. 게임과 같은 PCM과 동시 재생 3개 제한을 적용했습니다. 이 재생기의 음량은 게임 설정과 별도로 조절됩니다.</p>
 <section><h2>알루미늄 · Tactile 대체 후보</h2><p>공개 사용이 허용된 CC0 키보드 녹음을 가공했습니다. 프리셋 이름은 음색 구분이며 실제 재질을 보증하지 않습니다.</p><audio controls preload="metadata" src="data:audio/wav;base64,${demo('aluminum')}"></audio></section>
-<section><h2>타자기 · 레트로</h2><p>지정한 typewriter_switch.wav의 짧은 구간을 사용했습니다. 원본은 장비 전환 효과음으로 분류되어 있습니다.</p><audio controls preload="metadata" src="data:audio/wav;base64,${demo('typewriter')}"></audio></section>
+<section><h2>타자기 · 레트로</h2><p>첨부하신 key_1·key_2·key_3를 번갈아 재생하고 Enter에는 return.wav를 사용합니다. 원음의 타건·복귀 질감을 유지하며 재생 음량을 맞췄습니다.</p><audio controls preload="metadata" src="data:audio/wav;base64,${demo('typewriter')}"></audio></section>
 <p><a href="./">게임에서 비교하기 →</a> · <a href="AUDIO-LICENSE.txt">음원 출처·라이선스</a></p>
-<small>알루미늄 — StavSounds, alpinemesh, yottasounds / CC0. 레트로 — kingsamas, Mechanics_creaking-sling.wav, Appletrumpet/Typewriter 배포본에서 가공 / CC BY 4.0.</small></main></html>`);
+<small>알루미늄 — StavSounds, alpinemesh, yottasounds / CC0. 레트로 — BMacZero, yottasounds, knufds, Appletrumpet/Typewriter 배포본에서 가공 / CC0.</small></main></html>`);

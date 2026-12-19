@@ -8,18 +8,18 @@ Updated 2026-12-19 at the maintainer's explicit request.
 | --- | --- |
 | Twelve device SVGs | Separate permission required for modification, redistribution or commercial use |
 | Current recording-derived aluminum PCM | CC0, source credits in dist/AUDIO-LICENSE.txt |
-| Current recording-derived typewriter PCM | CC BY 4.0 as declared upstream, attribution and modification notes retained |
+| Current recording-derived typewriter PCM | CC0, source credits and processing notes retained |
 | Audio-generation/playback source listed in ASSET_LICENSE.txt | Excluded from the current root MIT grant |
 | Other original project code/docs | Root MIT within LICENSE_SCOPE.md |
 | External fonts/libraries and historical CC0 assets | Original upstream terms retained |
 
-장비 SVG와 자체 음원 소스는 소유한 권리 범위에서 수정·재배포·상업적 이용 제한을 유지하며, 외부 음원에는 원래의 CC0·CC BY 4.0을 적용합니다. 정확한 파일 범위는 ASSET_LICENSE.txt에 명시했습니다. 운영 사이트의 개인적 비상업적 플레이는 허용합니다.
+장비 SVG와 자체 음원 소스는 소유한 권리 범위에서 수정·재배포·상업적 이용 제한을 유지하며, 외부 음원에는 원래의 CC0을 적용합니다. 정확한 파일 범위는 ASSET_LICENSE.txt에 명시했습니다. 운영 사이트의 개인적 비상업적 플레이는 허용합니다.
 
 ## Provenance / 제작 경위
 
-SVGs were developed from AI-assisted conversation designs and manually edited shapes. Earlier keyboard sounds were AI-assisted procedural synthesis. The current candidate uses credited CC0 Tactile recordings and the requested Appletrumpet/Typewriter typewriter_switch.wav under its declared CC BY 4.0 terms. scripts/build-selected-key-sounds.cjs records input hashes and processing. The ceramic preset was removed at the owner’s request.
+SVGs were developed from AI-assisted conversation designs and manually edited shapes. Earlier keyboard sounds were AI-assisted procedural synthesis. The current candidate uses credited CC0 Tactile recordings and the owner-selected key_1/key_2/key_3/return files from Appletrumpet/Typewriter under their declared CC0 terms. scripts/build-selected-key-sounds.cjs records input hashes and processing. The ceramic preset was removed at the owner’s request.
 
-장비 그림은 이 대화에서 생성한 시안과 직접 수정한 도형을 기반으로 제작했습니다. 현재 후보는 외부 녹음 기반이며 음원 자체는 CC0·CC BY 4.0 예외를 적용합니다. 프리셋 이름은 음색 구분이며 녹음된 키보드 재질을 보증하지 않습니다.
+장비 그림은 이 대화에서 생성한 시안과 직접 수정한 도형을 기반으로 제작했습니다. 현재 후보는 외부 녹음 기반이며 음원 자체는 CC0 예외를 적용합니다. 프리셋 이름은 음색 구분이며 녹음된 키보드 재질을 보증하지 않습니다.
 
 ## Existing permissions and history / 기존 허가·이력
 

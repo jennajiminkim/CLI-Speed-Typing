@@ -2,7 +2,9 @@
 
 Date: 2026-12-19, Asia/Seoul. Branch: `feature/selected-keyboard-samples`.
 Base reviewed work: `abdf9e800fa8ec3ac88492c97f73352dcebd1df9`.
-Audio revision: **selected-keys-v1**.
+Current audio revision: **selected-keys-v2**.
+
+The sections through the first Preview review below preserve the selected-keys-v1 historical evidence. The uploaded-file update and current status are appended at the end.
 
 ## Owner choices and scope / 선택과 범위
 
@@ -111,3 +113,55 @@ The Night screenshot exposed a low-contrast default-blue attribution link. A fol
 Browser media-state evidence establishes decode and playback progression. It does not establish subjective sound quality on the owner's speakers. Owner listening acceptance remains open. The exact original Freesound metadata for Retro remains independently unavailable as noted above, with the pinned upstream CC BY declaration retained as evidence.
 
 The listening page plays four slow letter hits, twelve faster hits, Backspace and Enter from the same PCM as the game. Its native-player volume is separate from game settings. Inspect the displayed revision to distinguish this candidate from earlier previews.
+
+
+## Uploaded Retro keys — selected-keys-v2 / 첨부 타자기 음원 반영
+
+Date: 2026-12-19, Asia/Seoul. Reviewed baseline: `7fc119b330388cc949dcd4322f4b1ce662799397`.
+The owner selected four uploaded WAVs for Retro. All four uploaded files were read directly from their supplied scratch copies. Their SHA-256 values and Git blob identities match `public/sfx/key_1.wav`, `key_2.wav`, `key_3.wav` and `return.wav` in Appletrumpet/Typewriter revision `51548ac158a209a78f45110dda6fdf70896cd3a7`.
+
+### Source evidence / 출처 확인
+
+The pinned upstream README declares these four recordings CC0 and credits BMacZero, yottasounds and knufds. The original Freesound pages for all three source recordings were independently opened and each stated Creative Commons 0. Current Retro PCM now uses these CC0 sources. The earlier machine-switch candidate and its CC BY 4.0 notices remain historical evidence in the preceding sections and Git history.
+
+- Upstream credits — https://github.com/Appletrumpet/Typewriter/blob/51548ac158a209a78f45110dda6fdf70896cd3a7/README.md#credits
+- BMacZero, typewriter.wav — https://freesound.org/people/BMacZero/sounds/160678/
+- yottasounds, Typewriter - single key - type 2.wav — https://freesound.org/people/yottasounds/sounds/380137/
+- knufds, Typewriter bell & carriage reset — https://freesound.org/people/knufds/sounds/345955/
+
+| Uploaded file | Game role | Processing |
+| --- | --- | --- |
+| public_sfx_key_1.wav | Ordinary key, first variant | Full 116.67 ms, original speed |
+| public_sfx_key_2.wav | Ordinary key, second variant | Full 270 ms, original speed, mono downmix |
+| public_sfx_key_3.wav | Ordinary key, third variant | Full 320.02 ms, original speed |
+| public_sfx_return.wav | Enter | Complete 1-second carriage-return recording at original speed |
+| public_sfx_key_1.wav | Backspace | Shorter 75 ms excerpt at 0.9 rate |
+
+Common processing retains 22050 Hz signed 16-bit mono PCM, DC removal, 0.4 ms / 4 ms edge fades and the existing RMS targets / peak ceilings. The full Return recording includes its original carriage/bell character. All ten current source files and eleven output clips are hash-recorded in docs/audio-sources.json. No new original WAVs are committed. Reproduction uses the same command above, downloading the ten current manifest sources.
+
+알루미늄 PCM은 이전 후보와 바이트 단위로 일치합니다. 레트로 일반 키 세 개는 원래 속도와 길이를 유지하며 순환 재생합니다. Return은 원래 포함된 복귀 동작·울림을 유지하고, Backspace는 key_1을 짧고 낮게 가공했습니다. 원음의 음량 차이는 기존 RMS·피크 기준으로 맞췄습니다.
+
+The existing three-voice admission rule remains in the unchanged playback module. With the longer natural tails, closely spaced events may be suppressed while three voices are active. The comparison fixture now models the same rule and letter rotation, includes a pause before Backspace, and allocates enough time to hear the full Return. Its rapid sequence represents twelve key-event requests, with admission bounded by the existing cap. No new playback-policy change is included in this sample update.
+
+### Executed checks / 실행 검사
+
+Node.js v24.24.0 and FFmpeg 7.1.6. Source validation checks SHA-256 before generation. Independent Git blob hashing of the uploaded bytes matched the pinned upstream tree for all four WAVs.
+
+| Command | Pass | Fail |
+| --- | --- | --- |
+| node test.cjs | 8 | 0 |
+| node qa-speedrun.cjs | 5 | 0 |
+| node test-auth.cjs | 9 | 0 |
+| node qa-phase3.cjs | 8 | 0 |
+| node qa-official-retry.cjs | 6 | 0 |
+| node qa-key-sound-profiles.cjs | 5 | 0 |
+| node qa-key-sound-playback.cjs | 11 | 0 |
+| Total | **52** | **0** |
+
+The profile tests validate all eleven PCM clips, three Retro variants, exact uploaded-source identities and complete Return mapping. The actual module runs against deterministic DOM/Web Audio doubles for routing, three-voice burst admission, cached three-key cycling, volume, Off, cleanup and saved Ceramic migration. The old resume test expected a 75 ms machine-switch cue and was updated to the new 116.67 ms first key while retaining its stale-resume assertions. Static/mocked security tests remain within their previous scope.
+
+Rebuilding the bank, manifest and listening fixture twice with the same inputs and FFmpeg version is verified byte-for-byte. git diff --check passes. The reviewed diff is restricted to sound generation, PCM/manifest/fixture, cache-busting queries, audio tests and current licensing/review text. Application/engine/playback logic, CSS, SVGs, APIs and database files are unchanged against the reviewed baseline.
+
+### Preview / Preview 확인
+
+Source deployment and focused browser checks are pending. Listening acceptance on the owner's speakers remains open. Work continues on feature/selected-keyboard-samples, with deployment scoped to Preview.

@@ -211,7 +211,7 @@ test('a pending resume plays only the latest requested preset once', async () =>
   h.resolveResume();
   await settle();
   assert.equal(h.hits.length, 1);
-  assert.ok(Math.abs(h.hits[0].buffer.duration - .075) < 1 / 22050);
+  assert.ok(Math.abs(h.hits[0].buffer.duration - 5600 / 48000) < 1 / 22050);
 });
 
 test('muting invalidates a pending sound even if volume is restored before resume', async () => {
@@ -242,15 +242,15 @@ test('input routes one cue per edit or Enter and ignores composition and disable
   assert.equal(h.hits.length, 4);
 });
 
-test('the recorded retro preset rotates four distinct cached letter buffers', () => {
+test('the recorded retro preset rotates three distinct cached letter buffers', () => {
   const h = harness();
   h.select('typewriter'); h.drain();
   const buffers = [];
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4; i++) {
     h.input(); buffers.push(h.hits.at(-1).buffer); h.drain();
   }
-  assert.equal(new Set(buffers.slice(0, 4)).size, 4);
-  assert.equal(buffers[0], buffers[4]);
+  assert.equal(new Set(buffers.slice(0, 3)).size, 3);
+  assert.equal(buffers[0], buffers[3]);
 });
 
 test('audio or storage failure stays isolated and a failed source leaves no occupied voice', async () => {

@@ -1,5 +1,5 @@
 CLI Speed Typing — current recording-based keyboard sounds
-Revision selected-keys-v1 / 2026-12-19
+Revision selected-keys-v2 / 2026-12-19
 
 ALUMINUM PRESET / 알루미늄 옵션
 CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
@@ -20,28 +20,43 @@ The preset name identifies the sound option. The sources do not establish that
 all recordings came from an aluminium keyboard.
 
 RETRO TYPEWRITER PRESET / 타자기·레트로 옵션
-Mechanics_creaking-sling.wav by kingsamas, distributed as typewriter_switch.wav
-in Appletrumpet/Typewriter by Silvan Guntlin.
-CC BY 4.0, as declared in that project's audio credits:
-https://creativecommons.org/licenses/by/4.0/
-Original reference: https://freesound.org/s/135576/
-Distributed source:
-https://github.com/Appletrumpet/Typewriter/blob/51548ac158a209a78f45110dda6fdf70896cd3a7/public/sfx/typewriter_switch.wav
-License/credit evidence:
-https://github.com/Appletrumpet/Typewriter/blob/51548ac158a209a78f45110dda6fdf70896cd3a7/README.md#credits
+Current revision selected-keys-v2 / 2026-12-19
+CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
 
-Adaptation by the CLI Speed Typing project, maintained by Hong Jimin:
-mono downmix and resampling, short excerpts, small playback-rate changes for
-Backspace/Enter, DC removal, edge fades and level matching. Four ordinary-key
-variations are different excerpts of the same machine-switch recording.
-The recording is classified upstream as a machine-switch effect.
-Attribution and CC BY 4.0 terms remain with these excerpts and embedded PCM.
+Owner-uploaded public_sfx_key_1.wav, public_sfx_key_2.wav,
+public_sfx_key_3.wav and public_sfx_return.wav are byte-identical to
+key_1.wav, key_2.wav, key_3.wav and return.wav at the following revision:
+https://github.com/Appletrumpet/Typewriter/tree/51548ac158a209a78f45110dda6fdf70896cd3a7/public/sfx
+
+Original sound creators:
+BMacZero — typewriter.wav
+https://freesound.org/people/BMacZero/sounds/160678/
+yottasounds — Typewriter - single key - type 2.wav
+https://freesound.org/people/yottasounds/sounds/380137/
+knufds — Typewriter bell & carriage reset (including the carriage thunk excerpt)
+https://freesound.org/people/knufds/sounds/345955/
+
+Appletrumpet/Typewriter by Silvan Guntlin trimmed/converted these sources.
+The pinned README declares the three keys and carriage return CC0:
+https://github.com/Appletrumpet/Typewriter/blob/51548ac158a209a78f45110dda6fdf70896cd3a7/README.md#credits
+The three original Freesound pages also state CC0.
+
+CLI Speed Typing processing, maintained by Hong Jimin:
+mono downmix as needed, 22050 Hz resampling, DC removal, short edge fades and
+level matching. The three letter recordings keep their original speed and
+full duration. Enter keeps the complete one-second return recording, including
+its original carriage/bell character. Backspace uses a shorter 75 ms excerpt
+of key_1 at 0.9 playback rate. No extra bell or synthesized sound is added.
+All current recording-derived PCM retains CC0 permissions.
+The previous selected-keys-v1 switch-effect candidate and its CC BY 4.0
+attribution are preserved in earlier commits and the historical QA report.
 
 한국어 안내
-현재 두 타건음은 외부 녹음에서 가공했습니다. 알루미늄 후보에는 CC0,
-레트로에는 위 저장소에 표시된 CC BY 4.0을 적용하며 출처와 가공 내용을
-표시합니다. 원본 WAV의 구간을 나누어 일반 키·Backspace·Enter를 구성했습니다.
-프로젝트의 별도 자산 이용 제한은 이 외부 음원의 원래 허가를 축소하지 않습니다.
-정확한 파일 해시·가공 구간은 저장소 docs/audio-sources.json에 있습니다.
-게임 코드·장비 SVG·과거 자체 합성음에는 각각 LICENSE_SCOPE.md와
+현재 알루미늄·레트로 음원은 모두 CC0 외부 녹음 기반입니다.
+레트로에는 사용자가 첨부한 일반 키 세 개와 Return 파일을 사용합니다.
+세 파일을 순환 재생하고, Backspace는 key_1을 짧고 낮게 가공했습니다.
+Enter에는 1초 Return 원음의 복귀 동작과 원래 포함된 울림을 유지합니다.
+원저작자·원본·가공 내역을 표시하며, 외부 음원에는 프로젝트 독자 이용
+제한을 적용하지 않습니다. 파일 해시와 처리값은 docs/audio-sources.json에
+기록합니다. 게임 코드·장비 SVG·과거 자체 합성음에는 LICENSE_SCOPE.md와
 ASSET_LICENSE.txt에 명시된 해당 조건을 적용합니다.
